@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shivam Firodiya — Software Engineer</title>
+<meta name="description" content="Shivam Firodiya — full-stack engineer building enterprise platforms, healthcare products and LLM systems. Also a travel photographer and videographer.">
+<meta property="og:title" content="Shivam Firodiya — Software Engineer">
+<meta property="og:description" content="Full-stack engineer · Applied AI · Travel photographer. Open your eyes and see what you can with them before they close forever.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05060f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060f'/%3E%3Cellipse cx='32' cy='33' rx='29' ry='6' fill='%23ffb070'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23ffd9a8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='15.5' fill='%23000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Home">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><ellipse cx="16" cy="16" rx="15" ry="3.2" fill="#ffb070"/><circle cx="16" cy="16" r="10" fill="none" stroke="#ffd9a8" stroke-width="2.4"/><circle cx="16" cy="16" r="8" fill="#000"/><path d="M1.5 16.6 Q16 20.5 30.5 16.6" stroke="#ffe2bd" stroke-width="2.4" fill="none"/></svg>
+    <span>Shivam</span>
+  </a>
+  <nav class="links">
+    <a href="#about">About</a>
+    <a href="#work">Missions</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#lens">Lens</a>
+    <a href="#contact" class="pill">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero band">
+    <div class="hero-text">
+      <p class="kicker"><span class="dot"></span> Pune, India · Currently at iauro Systems</p>
+      <h1>Shivam<br>Firodiya</h1>
+      <p class="role">Full-stack engineer &amp; applied AI builder. Travel photographer when I'm off the grid.</p>
+      <blockquote class="quote">
+        “Open your eyes and see what you can with them before they close forever.”
+      </blockquote>
+      <div class="cta">
+        <a class="btn primary" href="#work">Explore my work</a>
+        <a class="btn" href="Shivam_Firodiya_Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+      </div>
+      <div class="socials">
+        <a href="https://linkedin.com/in/shivamf" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/shivv4m" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://codolio.com/profile/shivv4m" target="_blank" rel="noopener">Codolio</a>
+      </div>
+    </div>
+
+    <div class="void" aria-hidden="true"></div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats band">
+    <div><b>3</b><span>enterprise client platforms shipped to</span></div>
+    <div><b>48+</b><span>REST endpoints authored on ElectraEV</span></div>
+    <div><b>2</b><span>IEEE Xplore publications</span></div>
+    <div><b>10k</b><span>lines of hand-written Dart in NeuroFuture</span></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="band about reveal">
+    <h2>Mission control</h2>
+    <div class="about-grid">
+      <p class="lead">I'm a full-stack engineer at <strong>iauro Systems</strong>, shipping features, security fixes and deployments across three enterprise platforms — an EV manufacturer's APQP &amp; BPMN workflow system, a fiber-optic sensing platform, and a seat-engineering &amp; costing tool.</p>
+      <p>Outside client work I build healthcare and LLM products: a Flutter/React cognitive-health platform, a live Claude/Gemini billing system that reads handwritten Marathi grocery lists, and clinical QA plus mobile security testing for a digital-health app. I graduated with a B.Tech in Computer Science &amp; Business Systems in 2026 and speak English, Hindi and some German (A2).</p>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="work" class="band reveal">
+    <h2>Missions</h2>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="band reveal">
+    <h2>Constellations</h2>
+    <p class="sub">Products I've built end to end.</p>
+    <div class="cards" id="cards"></div>
+    <div class="earlier">
+      <h3>Earlier orbits</h3>
+      <ul>
+        <li><b>Intelligent Document Q&amp;A API</b> — FastAPI, Pinecone, Groq LLaMA-3 RAG over 100+ page documents.</li>
+        <li><b>Smart Classroom Management System</b> — Flask, React, OpenCV/TensorFlow face-recognition attendance, Azure.</li>
+        <li><b>Stock Trading News Alert System</b> — Python, Stock/News APIs, Twilio SMS.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="band reveal">
+    <h2>Instruments on board</h2>
+    <div class="skills" id="skills-grid"></div>
+  </section>
+
+  <!-- PUBLICATIONS + EDUCATION -->
+  <section class="band two reveal">
+    <div>
+      <h2>Published</h2>
+      <a class="paper" href="https://ieeexplore.ieee.org/document/11649242" target="_blank" rel="noopener">
+        <span class="tag">IEEE Xplore</span>
+        <b>Integrated Smart Classroom Operations: Constraint-Aware Genetic Timetabling and Session-Synchronized Facial Attendance</b>
+        <small>N. Sathawane, S. Firodiya, S. Saikar, A. Dhuke, V. Rupnawar</small>
+      </a>
+      <a class="paper" href="https://ieeexplore.ieee.org/document/11371197" target="_blank" rel="noopener">
+        <span class="tag">IEEE Xplore</span>
+        <b>Smart Classroom Management Software for Enhanced Learning Environments</b>
+        <small>S. Firodiya, S. Saikar, A. Dhuke, V. Rupnawar</small>
+      </a>
+    </div>
+    <div>
+      <h2>Launch pad</h2>
+      <div class="edu">
+        <b>B.Tech, Computer Science &amp; Business Systems</b>
+        <span>JSPM's Rajarshi Shahu College of Engineering, Pune · Jun 2026</span>
+      </div>
+      <h3>Certifications</h3>
+      <ul class="certs">
+        <li>Microsoft Certified: Azure Fundamentals (AZ-900)</li>
+        <li>Generative AI — Intel</li>
+        <li>100 Days of Code: Python Pro Bootcamp — Udemy</li>
+        <li>Networking Basics — Cisco</li>
+        <li>Software Engineering Job Simulation — J.P. Morgan</li>
+        <li>Developer &amp; Technology Job Simulation — Accenture UK</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PHOTOGRAPHY -->
+  <section id="lens" class="band lens reveal">
+    <div class="lens-head">
+      <div class="aperture" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div>
+        <h2>Through the lens</h2>
+        <p class="sub">When I'm not writing code, I'm out travelling with a camera, shooting photos and films of the places I pass through. Same habit as engineering: notice the details other people walk past.</p>
+        <a class="btn" id="lens-link" href="#" target="_blank" rel="noopener" hidden>See the full portfolio</a>
+      </div>
+    </div>
+    <div class="gallery" id="gallery" tabindex="0" aria-label="Photo gallery, use arrow keys to scroll"></div>
+    <div class="gal-nav" id="gal-nav" hidden>
+      <button id="gal-prev" type="button" aria-label="Previous photos">←</button>
+      <button id="gal-next" type="button" aria-label="Next photos">→</button>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="band contact reveal">
+    <h2>Open a channel</h2>
+    <p class="sub">Hiring, collaborating, or planning a shoot? I'd like to hear from you.</p>
+    <a class="mail" href="mailto:shivamfirodiya187@gmail.com">shivamfirodiya187@gmail.com</a>
+    <div class="socials big">
+      <a href="https://linkedin.com/in/shivamf" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/shivv4m" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://codolio.com/profile/shivv4m" target="_blank" rel="noopener">Codolio</a>
+      <a href="Shivam_Firodiya_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <p>“Open your eyes and see what you can with them before they close forever.”</p>
+  <small>© <span id="yr"></span> Shivam Firodiya · Built under a sky full of stars</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
