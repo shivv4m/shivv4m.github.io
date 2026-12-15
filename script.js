@@ -29,28 +29,33 @@ document.documentElement.classList.add("js");
         {
           name: "ElectraEV (iSETU) — Enterprise APQP & Programme Management",
           link: "https://gateway.iauro.co/demo",
-          tech: ["NestJS", "React", "MongoDB", "Keycloak", "BPMN (ioFlow)", "Docker", "Nginx"],
+          tech: ["NestJS", "React", "MongoDB", "Keycloak", "BPMN (ioFlow)", "ExcelJS", "Docker", "Nginx", "LLM agent"],
           points: [
-            "Built backend and frontend for a five-engineer platform running an EV manufacturer's <b>Lead → RFQ → PO → CFT → APQP gate (DR0–DR6)</b> lifecycle for Sales, CFT, PM and CXO users.",
-            "Bootstrapped the React/Vite frontend and built <b>30+ components</b>, including 7 of the platform's 28 pages.",
-            "Authored or extended <b>~48 of 156 REST endpoints</b>, 3 of 13 NestJS modules and 7 of 23 Mongoose schemas.",
-            "Integrated the end-to-end RFQ workflow on a BPMN engine through four versions (v4–v7): parallel costing, approval chains, send-back paths and PO financial capture.",
-            "Implemented Keycloak auth with user provisioning/revocation, new role models, and <b>Active Directory (LDAPS) sign-in with certificate pinning</b>.",
-            "Owned client deployments and production support — Docker releases, Nginx, hostname cutover, SSO fixes, runbooks; enabled 10 MB+ document preview via HTTP Range requests.",
-            "Shipped the public read-only demo and prototyped an <b>LLM Sales Agent</b> over leads, RFQs and pipeline."
+            "Co-built the full platform for an EV manufacturer's <b>Lead → RFQ → Costing → PO → CFT → APQP gate (DR0–DR6)</b> lifecycle: <b>about 169 REST endpoints, 15 NestJS modules, 32 Mongoose schemas</b> and a React app of 29 pages and 105 components.",
+            "Modelled the processes as <b>BPMN workflows</b>: RFQ (v3–v7) with parallel BOM, part, design and homologation costing and pricing approvals, and a DR-gate workflow (v2–v9, 600+ stages), with build-and-validate scripts and webhook auto-deployment.",
+            "Built the workflow task engine (approvals, batch decisions, delegation and recall, send-back paths) and a <b>reconciliation loop</b> that restarts missed instances, re-syncs lost webhooks and detects engine deadlocks.",
+            "Built programme management: risk/issue/deviation registers with escalation and overdue reminders, gate-date change requests and plan versions, Gantt timelines, review meetings with MoM and .ics invites, and <b>38 email templates</b> with in-app notifications.",
+            "Built <b>finance and billing</b>: payment milestones tied to DR gates, invoicing blocked until a gate clears (with audited Finance override), and cost booking with margin, budget, forecast and aging analysis.",
+            "Built reporting (CXO dashboard and one-pager, gate-review PDF dossiers, CSV/XLSX and Excel Gantt exports) and a <b>PTC Codebeamer integration</b> that syncs risks and issues to engineering trackers.",
+            "Implemented Keycloak SSO (PKCE, JWKS) with user provisioning, role mappings and access tiers, plus <b>Active Directory (LDAPS) sign-in</b> with certificate pinning.",
+            "Built document preview for 10 MB+ files via HTTP Range and ETag; after a load test showed <b>13 s p95 at 150 concurrent users</b>, offloaded file serving to Nginx X-Accel-Redirect.",
+            "Built an <b>LLM Sales Agent</b> (Groq gpt-oss-120b) with 11 tools over leads, RFQs and pipeline, confirm-before-write actions, access-tier guardrails and an evaluation suite.",
+            "Shipped the public read-only demo and owned client deployments: Docker Compose (MongoDB, PostgreSQL, Keycloak), Nginx, registry releases, SSO fixes and runbooks."
           ]
         },
         {
-          name: "FOS — Fiber-Optic Sensing & Monitoring Platform",
-          tech: ["Node.js", "Express", "PostgreSQL", "Angular 19", "Kafka", "WebRTC (WHEP)", "Mapbox GL", "OpenStreetMap", "Socket.IO"],
+          name: "FOS — Fiber-Optic Sensing & Intrusion Monitoring Platform",
+          tech: ["Node.js", "Express", "PostgreSQL", "Angular 19", "Kafka", "Socket.IO", "WebRTC (WHEP)", "FastAPI", "Mapbox GL", "OpenStreetMap", "NVIDIA Jetson"],
           points: [
-            "Built <b>offline maps</b> for sites with no internet: a self-hosted tile server provisioned from OpenStreetMap extracts, an in-app <b>.osm.pbf</b> picker, and Map configuration that switches between offline and online tiles.",
-            "Integrated <b>live camera feeds over WebRTC (WHEP)</b>, routing the offer through the backend on the app's own HTTPS origin so no per-device Nginx or TLS setup is needed; one shared media path serves every viewer, with fullscreen view and a LAN-restricted Test Connection.",
-            "Built <b>live audio monitoring sessions</b> on the edge device, with recording state and automatic stop when the viewer closes the window.",
-            "Built <b>ML model management and scheduling</b>: versioned model saves, per-channel configuration presets, and a time-zone-aware scheduler whose yearly windows survive New Year.",
+            "Full-stack engineer on a real-time perimeter-security platform that turns <b>distributed acoustic sensing (DAS)</b> on fiber cables into located intrusion alarms, with about <b>440 RBAC-guarded REST routes</b> over 39 PostgreSQL models.",
+            "Worked on the <b>event pipeline</b>: Kafka consumers for ML predictions, fiber-cut and leak events, processed in a worker with zone/alarm confidence thresholds, proximity merging across frames and region lifecycle (live → past), then pushed per user over Socket.IO.",
+            "Built <b>offline maps</b> for sites without internet: OpenStreetMap (.osm.pbf) extracts converted with tilemaker and served by a self-hosted TileServer GL, with a region picker and live job progress; proxied online Mapbox through the backend so no token reaches the browser.",
+            "Integrated <b>cameras</b>: WebRTC (WHEP) live feeds on the app's own HTTPS origin with one shared media path for every viewer, ONVIF PTZ cameras with write-only credentials, and a LAN-restricted connection test.",
+            "Built <b>live fiber-audio monitoring</b> streamed from the Jetson over Socket.IO, with recording state, DSP filter validation and cleanup when a viewer closes the window.",
+            "Built <b>ML model management</b> on the edge device: model presets and uploads, per-channel configuration presets, versioned saves and a time-zone-aware inference scheduler.",
             "Built the DAS Modbus Register feature end to end: permission-checked route, hex/range validation, single-flight locking, audit logging, read-back verification and <b>32 unit tests</b>.",
-            "Hardened security: fixed <b>3 credential-exposure vulnerabilities</b>, proxied Mapbox so no token reaches the browser, made camera and PTZ passwords write-only, limited idle-timeout renewal to real user activity, and neutralised CSV formula injection.",
-            "Closed <b>188 tickets</b> across backend and frontend in Oct–Dec 2026, from Kafka and DAS configuration rules to role permissions and accessibility, validating fixes on deployed edge devices."
+            "Hardened security: fixed <b>3 credential-exposure vulnerabilities</b>, least-privilege sudoers, single active session per account, activity-based idle timeout and CSV formula-injection protection.",
+            "Closed <b>188 UAT tickets</b> across backend and frontend in Oct–Dec 2026 (alarm masks, rule engine, Kafka and DAS configuration, system health, accessibility), validating fixes on deployed edge devices."
           ]
         },
         {
@@ -63,7 +68,7 @@ document.documentElement.classList.add("js");
       ]
     },
     {
-      role: "Alpha Tester — Clinical QA & Mobile Security", org: "Yantir", when: "Oct 2026 – Present · Remote",
+      role: "Alpha Tester — Clinical QA & Mobile Security", org: "Yantir", orgUrl: "https://yantir.com/", when: "Oct 2026 – Present · Remote",
       sub: "Previously QA Intern, May – Jul 2026",
       projects: [
         {
@@ -96,7 +101,7 @@ document.documentElement.classList.add("js");
   document.getElementById("timeline").innerHTML = JOBS.map(j => `
     <article class="job">
       <div class="job-head">
-        <h3>${esc(j.role)} <span>· ${esc(j.org)}</span></h3>
+        <h3>${esc(j.role)} <span>· ${j.orgUrl ? `<a href="${esc(j.orgUrl)}" target="_blank" rel="noopener">${esc(j.org)} ↗</a>` : esc(j.org)}</span></h3>
         <span class="when">${esc(j.when)}</span>
       </div>
       ${j.sub ? `<p class="sub" style="margin:4px 0 0;font-size:15px">${esc(j.sub)}</p>` : ""}
@@ -113,7 +118,9 @@ document.documentElement.classList.add("js");
     {
       name: "NeuroFuture",
       blurb: "Cognitive health assessment & training platform for executive function, grounded in clinical research on cognition in perimenopause.",
-      tech: ["Flutter", "Dart", "React", "Kotlin", "Spring Boot", "PostgreSQL", "Supabase", "Docker"],
+      link: "https://cognitiveaaaa-262194771875.europe-west1.run.app/auth",
+      linkText: "Open live demo ↗",
+      tech: ["Flutter", "Dart", "React", "Kotlin", "Spring Boot", "PostgreSQL", "Supabase", "Docker", "Cloud Run"],
       points: [
         "Single-handedly built the Flutter app — <b>~10k lines of Dart across 12 screens</b>: auth, adaptive assessment, radar-chart results, streaks and insights.",
         "Built a full-stack Go/No-Go inhibitory-control task (React, Spring Boot, 5 locales) and ported it to Flutter with tests.",
@@ -139,19 +146,19 @@ document.documentElement.classList.add("js");
       <p class="blurb">${esc(p.blurb)}</p>
       <div class="tech">${chips(p.tech)}</div>
       <ul>${p.points.map(x => `<li>${x}</li>`).join("")}</ul>
-      ${p.link ? `<a class="live" href="${esc(p.link)}" target="_blank" rel="noopener">Launch live app ↗</a>` : ""}
+      ${p.link ? `<a class="live" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkText || "Launch live app ↗")}</a>` : ""}
     </article>`).join("");
 
   /* ---------- SKILLS ---------- */
   const SKILLS = {
     "Languages": ["JavaScript", "TypeScript", "Python", "Dart", "Kotlin", "Java", "SQL", "C++"],
-    "Frontend & mobile": ["React 18/19", "Vite", "Flutter", "Angular", "Recharts", "i18next"],
-    "Backend & APIs": ["Node.js", "NestJS", "FastAPI", "Flask", "Django", "Spring Boot", "REST", "OpenAPI", "BPMN"],
-    "AI / ML": ["Claude & Gemini APIs", "Structured output", "Prompt caching", "LLM evals", "RAG · Pinecone", "LoRA/PEFT", "TensorFlow", "OpenCV"],
-    "Data": ["MongoDB", "PostgreSQL", "Supabase", "MySQL", "SQLite", "SQLAlchemy", "Flyway"],
-    "Auth & security": ["Keycloak", "OAuth 2.0 / OIDC", "JWT", "LDAPS", "RBAC", "OWASP MASVS", "MobSF", "SonarQube"],
-    "Cloud & DevOps": ["Docker", "Compose", "Nginx", "Render", "Azure (AZ-900)", "Linux"],
-    "Practices": ["Git", "Agile/Scrum", "Code review", "UAT", "Test planning", "Tech docs"]
+    "Frontend & mobile": ["React 18/19", "Angular 19", "Vite", "Flutter", "Mapbox GL", "Plotly", "Recharts", "Web Workers"],
+    "Backend & APIs": ["Node.js", "NestJS", "Express", "FastAPI", "Flask", "Django", "Spring Boot", "Socket.IO", "WebRTC", "BPMN"],
+    "AI / ML": ["Claude & Gemini APIs", "Tool calling", "Structured output", "Prompt caching", "LLM evals", "RAG · Pinecone", "LoRA/PEFT", "Jetson edge inference", "TensorFlow", "OpenCV"],
+    "Data & messaging": ["MongoDB", "PostgreSQL", "Apache Kafka", "Supabase", "MySQL", "SQLite"],
+    "Auth & security": ["Keycloak", "OAuth 2.0 / OIDC", "JWT", "TOTP 2FA", "LDAPS", "RBAC", "OWASP MASVS", "MobSF", "SonarQube"],
+    "Cloud & DevOps": ["Docker", "Compose", "Nginx", "Cloud Run", "Render", "Azure (AZ-900)", "Linux", "systemd"],
+    "Practices": ["Git", "Agile/Scrum", "Code review", "UAT", "Contract tests", "Tech docs"]
   };
   document.getElementById("skills-grid").innerHTML = Object.entries(SKILLS).map(([k, v]) =>
     `<div class="sk"><h3>${esc(k)}</h3><div class="chips">${chips(v)}</div></div>`).join("");
