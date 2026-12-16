@@ -50,6 +50,7 @@
     <a href="#work">Projects</a>
     <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
+    <a href="#play">Play</a>
     <a href="#lens">Photography</a>
     <a href="#contact">Contact</a>
     <a class="cv" href="Shivam_Firodiya_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
@@ -68,6 +69,7 @@
         <div class="cta">
           <a class="btn primary" href="#agents">Try the agents</a>
           <a class="btn" href="Shivam_Firodiya_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+          <a class="quiet" href="#play">or play today's puzzle</a>
         </div>
       </div>
       <ul class="proof">
@@ -308,6 +310,36 @@
     </div>
   </section>
 
+  <!-- DAILY PUZZLE -->
+  <section class="sheet" id="play">
+    <div class="wrap">
+      <div class="head">
+        <h2>Bend the light</h2>
+        <p>One puzzle a day, the same for everyone. No straight shot will reach the star, so let the black hole's gravity curve your beam around the moons and onto it. You get six tries.</p>
+      </div>
+      <div class="game-box">
+        <div class="play-top"><b id="play-title">Puzzle</b><span id="tries" class="tries" role="img" aria-label="0 of 6 tries used"></span></div>
+        <div class="board"><canvas id="board" role="img" aria-label="A lamp, a black hole, a few moons and a star. Aim the lamp with the slider below."></canvas></div>
+        <div class="play-bar">
+          <p id="play-msg" role="status">Setting up the board…</p>
+          <div class="aim">
+            <label for="aim">Aim</label>
+            <button type="button" id="less" aria-label="Turn the beam slightly one way">−</button>
+            <input type="range" id="aim" min="-80" max="80" step="0.1" value="0">
+            <button type="button" id="plus" aria-label="Turn the beam slightly the other way">+</button>
+            <button type="button" id="fire" class="btn primary">Fire</button>
+          </div>
+        </div>
+        <div class="play-done" id="play-done" hidden>
+          <div><p id="play-streak"></p><p id="next"></p></div>
+          <div class="acts"><button type="button" class="btn primary" id="copy">Share result</button><button type="button" class="btn" id="again">Play a practice puzzle</button></div>
+        </div>
+      </div>
+      <p class="note">The beam follows Einstein's equation for light near a black hole, the same one that draws the picture at the top of this page.</p>
+      <noscript><p class="note">The puzzle needs JavaScript.</p></noscript>
+    </div>
+  </section>
+
   <!-- PHOTOGRAPHY -->
   <section class="lens" id="lens">
     <div class="dawn">
@@ -334,11 +366,12 @@
         <a href="Shivam_Firodiya_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
       </p>
     </div>
-    <footer>© <span id="yr">2026</span> Shivam Firodiya. The black hole is ray-traced live in your browser.</footer>
+    <footer>© <span id="yr">2026</span> Shivam Firodiya</footer>
   </section>
 </main>
 
 <script src="blackhole.js"></script>
 <script src="script.js"></script>
+<script src="play.js"></script>
 </body>
 </html>

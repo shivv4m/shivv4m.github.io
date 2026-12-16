@@ -34,7 +34,7 @@ const PHOTOS = [
     const a = links.querySelector(`a[href="#${e.target.id}"]`);
     if (a) e.isIntersecting ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
   }), { rootMargin: "-45% 0px -50% 0px" });
-  ["agents", "work", "experience", "skills", "lens", "contact"].forEach(id => here.observe($(id)));
+  ["agents", "work", "experience", "skills", "play", "lens", "contact"].forEach(id => here.observe($(id)));
 
   /* ---------- WHAT I BUILT ----------
      Everything shows on larger screens. On phones, long lists show three and a button for the rest. */
@@ -342,4 +342,8 @@ const PHOTOS = [
     </figure>`).join("");
   if (PORTFOLIO_URL) { $("lens-link").href = PORTFOLIO_URL; $("lens-link").hidden = false; }
   $("yr").textContent = new Date().getFullYear();
+
+  // for the people who open the console first
+  console.log("%cYou look under the hood too. We'd get along.", "font: 600 18px sans-serif; color: #8fb4f0");
+  console.log("No frameworks here. The black hole is a photon tracer in blackhole.js, the daily puzzle and its solver are in play.js.\nSay hello: shivamfirodiya187@gmail.com");
 }
