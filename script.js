@@ -1,409 +1,335 @@
 /* ============================================================
-   EDIT HERE — your photography
+   EDIT HERE: your photography
    1. Put your images (JPG/WebP, ~1600px wide) in the /photos folder.
    2. Add an entry per photo below. Videos work too: { video: "photos/clip.mp4", caption: "..." }
+      Add tall: true for portrait shots.
    3. Set PORTFOLIO_URL to your Instagram / YouTube / Behance link (or leave "").
-   The gallery stays hidden until PHOTOS has at least one entry.
+   The large dawn photo at the top of the section is set in index.html (photos/shot-2.jpg).
    ============================================================ */
 const PORTFOLIO_URL = "";
 const PHOTOS = [
-  { src: "photos/shot-3.jpg", caption: "On the ridge, looking out over the valley · Mar 2026" },
-  { src: "photos/shot-6.jpg", caption: "Sun sinking behind the hills" },
-  { src: "photos/shot-1.jpg", caption: "Palace lights on the lake · Dec 2025" },
-  { src: "photos/shot-2.jpg", caption: "That thin orange line before dawn · Mar 2026" },
-  { src: "photos/shot-4.jpg", caption: "The climb up to the fort · Jun 2026" },
-  { src: "photos/shot-5.jpg", caption: "Clouds rolling in over the shore" },
+  { src: "photos/shot-3.jpg", caption: "On the ridge, looking out over the valley, Mar 2026" },
+  { src: "photos/shot-6.jpg", caption: "Sun sinking behind the hills", tall: true },
+  { src: "photos/shot-1.jpg", caption: "Palace lights on the lake, Dec 2025" },
+  { src: "photos/shot-5.jpg", caption: "Clouds rolling in over the shore", tall: true },
+  { src: "photos/shot-4.jpg", caption: "The climb up to the fort, Jun 2026" },
 ];
-
 /* ============================================================ */
-document.documentElement.classList.add("js");
+
 {
+  const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const chips = arr => arr.map(t => `<span>${esc(t)}</span>`).join("");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const el = (tag, cls, html = "") => { const n = document.createElement(tag); if (cls) n.className = cls; n.innerHTML = html; return n; };
 
-  /* ---------- EXPERIENCE ---------- */
-  const JOBS = [
-    {
-      role: "Associate Software Engineer", org: "iauro Systems", when: "Jul 2026 – Present · Pune",
-      projects: [
-        {
-          name: "ElectraEV (iSETU) — Enterprise APQP & Programme Management",
-          link: "https://gateway.iauro.co/demo",
-          tech: ["NestJS", "React", "MongoDB", "Keycloak", "BPMN (ioFlow)", "ExcelJS", "Docker", "Nginx", "LLM agent"],
-          points: [
-            "Co-built the full platform for an EV manufacturer's <b>Lead → RFQ → Costing → PO → CFT → APQP gate (DR0–DR6)</b> lifecycle: <b>about 169 REST endpoints, 15 NestJS modules, 32 Mongoose schemas</b> and a React app of 29 pages and 105 components.",
-            "Modelled the processes as <b>BPMN workflows</b>: RFQ (v3–v7) with parallel BOM, part, design and homologation costing and pricing approvals, and a DR-gate workflow (v2–v9, 600+ stages), with build-and-validate scripts and webhook auto-deployment.",
-            "Built the workflow task engine (approvals, batch decisions, delegation and recall, send-back paths) and a <b>reconciliation loop</b> that restarts missed instances, re-syncs lost webhooks and detects engine deadlocks.",
-            "Built programme management: risk/issue/deviation registers with escalation and overdue reminders, gate-date change requests and plan versions, Gantt timelines, review meetings with MoM and .ics invites, and <b>38 email templates</b> with in-app notifications.",
-            "Built <b>finance and billing</b>: payment milestones tied to DR gates, invoicing blocked until a gate clears (with audited Finance override), and cost booking with margin, budget, forecast and aging analysis.",
-            "Built reporting (CXO dashboard and one-pager, gate-review PDF dossiers, CSV/XLSX and Excel Gantt exports) and a <b>PTC Codebeamer integration</b> that syncs risks and issues to engineering trackers.",
-            "Implemented Keycloak SSO (PKCE, JWKS) with user provisioning, role mappings and access tiers, plus <b>Active Directory (LDAPS) sign-in</b> with certificate pinning.",
-            "Built document preview for 10 MB+ files via HTTP Range and ETag; after a load test showed <b>13 s p95 at 150 concurrent users</b>, offloaded file serving to Nginx X-Accel-Redirect.",
-            "Built an <b>LLM Sales Agent</b> (Groq gpt-oss-120b) with 11 tools over leads, RFQs and pipeline, confirm-before-write actions, access-tier guardrails and an evaluation suite.",
-            "Shipped the public read-only demo and owned client deployments: Docker Compose (MongoDB, PostgreSQL, Keycloak), Nginx, registry releases, SSO fixes and runbooks."
-          ]
-        },
-        {
-          name: "FOS — Fiber-Optic Sensing & Intrusion Monitoring Platform",
-          tech: ["Node.js", "Express", "PostgreSQL", "Angular 19", "Kafka", "Socket.IO", "WebRTC (WHEP)", "FastAPI", "Mapbox GL", "OpenStreetMap", "NVIDIA Jetson"],
-          points: [
-            "Full-stack engineer on a real-time perimeter-security platform that turns <b>distributed acoustic sensing (DAS)</b> on fiber cables into located intrusion alarms, with about <b>440 RBAC-guarded REST routes</b> over 39 PostgreSQL models.",
-            "Worked on the <b>event pipeline</b>: Kafka consumers for ML predictions, fiber-cut and leak events, processed in a worker with zone/alarm confidence thresholds, proximity merging across frames and region lifecycle (live → past), then pushed per user over Socket.IO.",
-            "Built <b>offline maps</b> for sites without internet: OpenStreetMap (.osm.pbf) extracts converted with tilemaker and served by a self-hosted TileServer GL, with a region picker and live job progress; proxied online Mapbox through the backend so no token reaches the browser.",
-            "Integrated <b>cameras</b>: WebRTC (WHEP) live feeds on the app's own HTTPS origin with one shared media path for every viewer, ONVIF PTZ cameras with write-only credentials, and a LAN-restricted connection test.",
-            "Built <b>live fiber-audio monitoring</b> streamed from the Jetson over Socket.IO, with recording state, DSP filter validation and cleanup when a viewer closes the window.",
-            "Built <b>ML model management</b> on the edge device: model presets and uploads, per-channel configuration presets, versioned saves and a time-zone-aware inference scheduler.",
-            "Built the DAS Modbus Register feature end to end: permission-checked route, hex/range validation, single-flight locking, audit logging, read-back verification and <b>32 unit tests</b>.",
-            "Hardened security: fixed <b>3 credential-exposure vulnerabilities</b>, least-privilege sudoers, single active session per account, activity-based idle timeout and CSV formula-injection protection.",
-            "Closed <b>188 UAT tickets</b> across backend and frontend in Oct–Dec 2026 (alarm masks, rule engine, Kafka and DAS configuration, system health, accessibility), validating fixes on deployed edge devices."
-          ]
-        },
-        {
-          name: "Adient — Seat-Engineering & Costing Platform",
-          tech: ["Python", "FastAPI", "React 19", "TypeScript"],
-          points: [
-            "Delivered internationalisation across <b>247 frontend and 86 backend files</b> and pinned the API response/error envelope with contract tests."
-          ]
-        }
-      ]
+  /* ---------- NAV ---------- */
+  const nav = $("nav"), links = $("links"), menu = $("menu");
+  const solid = () => nav.classList.toggle("solid", scrollY > innerHeight * 0.55);
+  addEventListener("scroll", solid, { passive: true }); solid();
+  const toggle = open => { links.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); };
+  menu.addEventListener("click", () => toggle(!links.classList.contains("open")));
+  links.addEventListener("click", () => toggle(false));
+  addEventListener("keydown", e => { if (e.key === "Escape" && links.classList.contains("open")) { toggle(false); menu.focus(); } });
+  const here = new IntersectionObserver(es => es.forEach(e => {
+    const a = links.querySelector(`a[href="#${e.target.id}"]`);
+    if (a) e.isIntersecting ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  ["agents", "work", "experience", "skills", "lens", "contact"].forEach(id => here.observe($(id)));
+
+  /* ---------- AGENT REPLAY ----------
+     Records are invented. Tool names, the refusals, the 6-hour reminder cooldown and the
+     confirm step follow the real Sales and Operations agents.
+     Steps: ["model"|"rules"|"tool"|"audit"|"stop", text] go to the trace, {say} and {card} to the chat. */
+  let reminded = false;
+  const table = (head, rows) => `<table><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+
+  const AGENTS = {
+    ops: {
+      stuck: {
+        ask: "Why is programme P-104 stuck?",
+        steps: () => [
+          ["model", `Chooses a tool: <code>why_stuck("P-104")</code>`],
+          ["rules", "Checks scope. You're a programme manager, so you see your own programmes."],
+          ["rules", "Works out what is blocking gate DR1: 3 open deliverables, who holds each, and for how long."],
+          ["model", "Writes the answer from that result only."],
+          { say: `<p>P-104 is held at gate <b>DR1</b>, 9 days past its target. Three mandatory deliverables are open:</p>${table(["Deliverable", "Waiting on", "Held"], [["Thermal test report", "Testing lead", "12 days"], ["Cell datasheet", "Design head, to approve", "5 days"], ["DFMEA update", "The thermal report", "Not started"]])}<p>Chase the thermal report first, because the DFMEA can't start without it.</p>` },
+          ["audit", "Records what was read, without the question text."],
+        ],
+        next: "remind",
+      },
+      remind: {
+        ask: "Remind whoever has the thermal report",
+        steps: () => reminded ? [
+          ["model", `Chooses a tool: <code>propose_nudge("Thermal test report")</code>`],
+          ["stop", "Refused before a card is shown. One reminder per deliverable every 6 hours."],
+          { say: `<p>I can't send another one yet. The testing lead has already been reminded, and each deliverable allows one reminder every 6 hours. If it can't wait, I can propose an escalation to a named person, with your reason.</p>` },
+          ["audit", "Records the question was handled, and that nothing was sent."],
+        ] : [
+          ["model", `Chooses a tool: <code>propose_nudge("Thermal test report")</code>`],
+          ["rules", "Checks that you may remind this person and that no reminder went out in the last 6 hours."],
+          { say: `<p>Here is the reminder. Nothing is sent until you confirm.</p>` },
+          { card: { title: "Send a reminder", fields: { Deliverable: "Thermal test report", To: "Testing lead", Programme: "P-104, gate DR1" },
+            yes: [["tool", "Claims the card, then sends the reminder once."], ["audit", "Proposed, confirmed, done."]], done: "Reminder sent", after: () => { reminded = true; }, next: "remind", nextLabel: "Send it again",
+            no: [["audit", "Proposed, cancelled."]], undone: "Cancelled. Nothing was sent." } },
+        ],
+      },
+      ready: {
+        ask: "Is DR1 ready for review?",
+        steps: () => [
+          ["model", `Chooses a tool: <code>gate_readiness("P-104", "DR1")</code>`],
+          ["rules", "Counts approved mandatory deliverables, open High risks and earlier gates. Verdict: not ready."],
+          ["model", "Reports the verdict. It can't soften or change it."],
+          { say: `<p><b>Not ready.</b> 9 of 12 mandatory deliverables are approved.</p><div class="cells" role="img" aria-label="9 of 12 approved">${"<i></i>".repeat(9)}${'<i class="open"></i>'.repeat(3)}</div><p>Still open: thermal test report, cell datasheet, DFMEA update. DR0 is cleared and there are no open High risks.</p>` },
+          ["audit", "Records what was read."],
+        ],
+      },
     },
-    {
-      role: "Alpha Tester — Clinical QA & Mobile Security", org: "Yantir", orgUrl: "https://yantir.com/", when: "Oct 2026 – Present · Remote",
-      sub: "Previously QA Intern, May – Jul 2026",
-      projects: [
-        {
-          name: "AI health companion — clinician portal & Android app",
-          tech: ["OWASP MASVS", "MobSF", "ADB", "Test planning"],
-          points: [
-            "Executed a structured <b>50-check alpha test</b> (consent, linking, triage, notes, notifications), documenting 3 failures and 10 partial passes with evidence.",
-            "Ran condition-specific patient scenarios (type 2 diabetes, heart failure, orthopaedic) to validate AI lab-report analysis and triage escalation; flagged clinical-safety defects.",
-            "Performed an OWASP MASVS-aligned static security assessment of the APK with MobSF, triaging output into <b>6 actionable findings</b>.",
-            "As QA Intern, ran functional, feature and regression testing across releases."
-          ]
-        }
-      ]
+    sales: {
+      chart: {
+        ask: "Chart the open pipeline by customer",
+        steps: () => [
+          ["model", `Chooses a tool: <code>show_chart("value", by: "customer")</code>`],
+          ["rules", "Checks access. You're in the commercial group, so figures are allowed."],
+          ["tool", "Adds up the values from live RFQs. The model never supplies a number."],
+          { say: `<p>The open pipeline is worth <b>₹96 Cr a year</b> across four customers.</p><div class="bars">${[["Customer A", 42], ["Customer B", 27], ["Customer C", 18], ["Customer D", 9]].map(([n, v]) => `<span>${n}</span><i style="width:${v / 42 * 100}%"></i><span>₹${v} Cr</span>`).join("")}</div><p>Customer A is 44% of it. Completed RFQs are left out.</p>` },
+          ["audit", "Records what was read."],
+        ],
+      },
+      lead: {
+        ask: "Log a lead: Customer E, 64 kWh tractor pack, 1,200 a year",
+        steps: () => [
+          ["model", `Chooses a tool: <code>propose_create_lead(…)</code>`],
+          ["rules", "Stores the proposal on the server under a one-time id. Nothing is written yet."],
+          { say: `<p>Please check the details. The lead is saved only if you confirm.</p>` },
+          { card: { title: "Create a lead", fields: { Customer: "Customer E", Product: "64 kWh battery pack", Use: "Electric tractor", Volume: "1,200 a year", "Start of production": "To be decided" },
+            yes: [["tool", "Claims the card, then creates the lead once."], ["audit", "Proposed, confirmed, done."]], done: "Lead created",
+            no: [["audit", "Proposed, cancelled."]], undone: "Cancelled. Nothing was saved." } },
+        ],
+      },
+      price: {
+        ask: "I'm in Engineering. What did we quote on RFQ-031?",
+        steps: () => [
+          ["rules", "Checks access. Engineering is outside the commercial group."],
+          ["stop", "Lead and pricing tools are withheld from the model."],
+          ["model", `Chooses a tool: <code>get_rfq("RFQ-031")</code>`],
+          ["tool", "Strips every commercial field from the record before the model sees it."],
+          { say: `<p>Commercial figures are open to the Sales team, PM, CEO, COO and CFO. Please ask your KAM or the Sales head.</p><p>Here's what I can tell you: RFQ-031 is in costing, and the BOM costing task has been open for 3 days with the Design team.</p>` },
+          ["rules", "Scans the answer for amounts of money. None found."],
+          ["audit", "Records what was read."],
+        ],
+      },
     },
-    {
-      role: "AI/ML Intern", org: "Tata Motors (Digital.ai)", when: "Sep 2025 – Dec 2025 · Pune",
-      projects: [
-        {
-          name: "MOST VLM — Automated Time-and-Motion Study",
-          tech: ["Python", "Hugging Face", "Moondream2", "InternVL2", "LoRA/PEFT"],
-          points: [
-            "Co-developed a vision-language pipeline, fine-tuning Moondream2 and InternVL2 with LoRA, to extract operator motion elements from assembly-line video.",
-            "Automated a time-and-motion study that previously required <b>frame-by-frame human observation</b>."
-          ]
-        }
-      ]
-    }
-  ];
-
-  document.getElementById("timeline").innerHTML = JOBS.map(j => `
-    <article class="job">
-      <div class="job-head">
-        <h3>${esc(j.role)} <span>· ${j.orgUrl ? `<a href="${esc(j.orgUrl)}" target="_blank" rel="noopener">${esc(j.org)} ↗</a>` : esc(j.org)}</span></h3>
-        <span class="when">${esc(j.when)}</span>
-      </div>
-      ${j.sub ? `<p class="sub" style="margin:4px 0 0;font-size:15px">${esc(j.sub)}</p>` : ""}
-      ${j.projects.map(p => `
-        <div class="proj">
-          <h4>${esc(p.name)}${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}</h4>
-          <div class="tech">${chips(p.tech)}</div>
-          <ul>${p.points.map(x => `<li>${x}</li>`).join("")}</ul>
-        </div>`).join("")}
-    </article>`).join("");
-
-  /* ---------- PROJECTS ---------- */
-  const PROJECTS = [
-    {
-      name: "NeuroFuture",
-      blurb: "Cognitive health assessment & training platform for executive function, grounded in clinical research on cognition in perimenopause.",
-      link: "https://cognitiveaaaa-262194771875.europe-west1.run.app/auth",
-      linkText: "Open live demo ↗",
-      tech: ["Flutter", "Dart", "React", "Kotlin", "Spring Boot", "PostgreSQL", "Supabase", "Docker", "Cloud Run"],
-      points: [
-        "Single-handedly built the Flutter app — <b>~10k lines of Dart across 12 screens</b>: auth, adaptive assessment, radar-chart results, streaks and insights.",
-        "Built a full-stack Go/No-Go inhibitory-control task (React, Spring Boot, 5 locales) and ported it to Flutter with tests.",
-        "Built the MindHer AI health-assistant chat UI and wrote the 460-line API contract shared by web and mobile."
-      ]
-    },
-    {
-      name: "Grocery AI",
-      blurb: "Production order-to-bill system that turns WhatsApp orders — even photos of handwritten Marathi lists — into draft bills.",
-      link: "https://grocery-ai-ohlo.onrender.com",
-      tech: ["FastAPI", "React 19", "Claude API", "Gemini API", "Supabase", "Docker", "Render"],
-      points: [
-        "Hybrid AI pipeline: Claude/Gemini maps lines to categories with <b>structured JSON + prompt caching</b>; a RapidFuzz matcher picks the exact product using learned corrections.",
-        "<b>24 REST endpoints, 8 React pages</b>, role-based logins and 80 mm thermal receipt printing; synced a 4,500-item catalogue from MS Access.",
-        "LLM evaluation harness and accuracy dashboard with multi-model fallback."
-      ]
-    }
-  ];
-
-  document.getElementById("cards").innerHTML = PROJECTS.map(p => `
-    <article class="card">
-      <h3>${esc(p.name)}</h3>
-      <p class="blurb">${esc(p.blurb)}</p>
-      <div class="tech">${chips(p.tech)}</div>
-      <ul>${p.points.map(x => `<li>${x}</li>`).join("")}</ul>
-      ${p.link ? `<a class="live" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkText || "Launch live app ↗")}</a>` : ""}
-    </article>`).join("");
-
-  /* ---------- SKILLS ---------- */
-  const SKILLS = {
-    "Languages": ["JavaScript", "TypeScript", "Python", "Dart", "Kotlin", "Java", "SQL", "C++"],
-    "Frontend & mobile": ["React 18/19", "Angular 19", "Vite", "Flutter", "Mapbox GL", "Plotly", "Recharts", "Web Workers"],
-    "Backend & APIs": ["Node.js", "NestJS", "Express", "FastAPI", "Flask", "Django", "Spring Boot", "Socket.IO", "WebRTC", "BPMN"],
-    "AI / ML": ["Claude & Gemini APIs", "Tool calling", "Structured output", "Prompt caching", "LLM evals", "RAG · Pinecone", "LoRA/PEFT", "Jetson edge inference", "TensorFlow", "OpenCV"],
-    "Data & messaging": ["MongoDB", "PostgreSQL", "Apache Kafka", "Supabase", "MySQL", "SQLite"],
-    "Auth & security": ["Keycloak", "OAuth 2.0 / OIDC", "JWT", "TOTP 2FA", "LDAPS", "RBAC", "OWASP MASVS", "MobSF", "SonarQube"],
-    "Cloud & DevOps": ["Docker", "Compose", "Nginx", "Cloud Run", "Render", "Azure (AZ-900)", "Linux", "systemd"],
-    "Practices": ["Git", "Agile/Scrum", "Code review", "UAT", "Contract tests", "Tech docs"]
   };
-  document.getElementById("skills-grid").innerHTML = Object.entries(SKILLS).map(([k, v]) =>
-    `<div class="sk"><h3>${esc(k)}</h3><div class="chips">${chips(v)}</div></div>`).join("");
+  const WHO = { model: "Model", rules: "Rules", tool: "Tool", audit: "Audit log", stop: "Stopped", you: "You" };
+
+  const log = $("log"), trace = $("trace"), asks = $("asks"), consoleEl = $("console");
+  let agent = "ops", run = 0, touched = false;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const down = n => { n.scrollTop = n.scrollHeight; };
+
+  const addTrace = (kind, text) => { trace.append(el("li", kind === "you" ? "you-did" : kind, `<span>${WHO[kind]}</span><div>${text}</div>`)); down(trace); };
+  const buttons = next => {
+    const set = AGENTS[agent];
+    asks.replaceChildren(...Object.entries(set).map(([key, s]) => {
+      const b = el("button", next?.key === key ? "next" : "", esc(next?.key === key && next.label || s.ask));
+      b.type = "button"; b.addEventListener("click", () => { touched = true; play(key, { label: b.textContent }); });
+      return b;
+    }));
+    down(log);                        // the chat gets shorter when the questions wrap
+  };
+
+  async function play(key, { instant = still, label } = {}) {
+    const id = ++run, s = AGENTS[agent][key];
+    // a card left open by an earlier question can no longer be used
+    log.querySelectorAll(".card:not(.done)").forEach(c => { c.classList.add("done", "no"); c.querySelector(".act").innerHTML = `<span class="out-msg">Not confirmed. Nothing was sent.</span>`; });
+    log.querySelector(".wait")?.remove();
+    log.append(el("div", "you", esc(label || s.ask)));
+    trace.append(el("li", "q", esc(label || s.ask)));
+    const wait = el("div", "wait", "<i></i><i></i><i></i>");
+    if (!instant) log.append(wait);
+    down(log); down(trace);
+    for (const step of s.steps()) {
+      if (!instant) await sleep(step.say || step.card ? 420 : 780);
+      if (id !== run) return;
+      if (Array.isArray(step)) addTrace(...step);
+      else { wait.remove(); log.append(step.say ? el("div", "bot", step.say) : card(step.card)); down(log); }
+    }
+    buttons(s.next && { key: s.next });
+  }
+
+  function card(c) {
+    const n = el("div", "card", `<h4>${esc(c.title)}</h4><dl>${Object.entries(c.fields).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl><div class="act"><button type="button" class="yes">Confirm</button><button type="button">Cancel</button></div>`);
+    const [yes, no] = n.querySelectorAll("button");
+    const settle = async ok => {
+      const id = run;
+      touched = true;
+      n.classList.add("done"); if (!ok) n.classList.add("no");
+      n.querySelector(".act").innerHTML = `<span class="out-msg" role="status">${esc(ok ? c.done : c.undone)}</span>`;
+      addTrace("you", ok ? "Pressed Confirm." : "Pressed Cancel.");
+      if (ok) c.after?.();
+      buttons(ok && c.next ? { key: c.next, label: c.nextLabel } : undefined);
+      for (const step of ok ? c.yes : c.no) { if (!still) await sleep(600); if (id !== run) return; addTrace(...step); }
+    };
+    yes.addEventListener("click", () => settle(true)); no.addEventListener("click", () => settle(false));
+    return n;
+  }
+
+  const tabs = [...consoleEl.querySelectorAll("[role=tab]")];
+  const choose = (name, instant) => {
+    agent = name; run++;
+    tabs.forEach(t => { const on = t.dataset.agent === name; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
+    $("chat").setAttribute("aria-labelledby", "tab-" + name);
+    log.replaceChildren(); trace.replaceChildren(); buttons();
+    play(Object.keys(AGENTS[name])[0], instant ? { instant } : {});
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => { touched = true; choose(t.dataset.agent); });
+    t.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const o = tabs[(i + 1) % tabs.length]; o.focus(); touched = true; choose(o.dataset.agent);
+    });
+  });
+  choose("ops", true);               // a finished answer is there from the start
+  if (!still) new IntersectionObserver((es, o) => es.forEach(e => {   // and it plays once when first seen
+    if (!e.isIntersecting) return;
+    o.disconnect(); if (!touched) choose("ops");
+  }), { threshold: 0.25 }).observe(consoleEl);
+
+  /* ---------- FIBER ----------
+     Top: the cable. Below: a waterfall of vibration, distance across and time running down. */
+  {
+    const cv = $("fiber"), c = cv.getContext("2d"), msg = $("fiber-msg");
+    const N = 220, KM = 4800, wave = new Float32Array(N), energy = new Float32Array(N);
+    const ROWS = 130, fall = Object.assign(document.createElement("canvas"), { width: N, height: ROWS }), f = fall.getContext("2d");
+    f.fillStyle = "#07060a"; f.fillRect(0, 0, N, ROWS);
+    const row = f.createImageData(N, 1);
+    let W = 0, H = 0, hand = null, lastMove = 0, alarms = [], visible = false, raf = 0, t = 0, said = 0;
+    const metres = i => Math.round(i / N * KM / 10) * 10;
+    const fit = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); };
+    const hit = (i, force) => { for (let k = -5; k <= 5; k++) { const j = Math.round(i + k); if (j >= 0 && j < N) energy[j] = Math.min(1.3, energy[j] + force * Math.exp(-k * k / 6)); } };
+    const detect = () => {
+      let best = 0, at = -1;
+      for (let i = 0; i < N; i++) if (energy[i] > best) { best = energy[i]; at = i; }
+      if (best < 0.62) return;
+      const near = alarms.find(a => Math.abs(a.i - at) < 16);      // merge nearby detections into one
+      const conf = Math.min(0.98, 0.62 + best * 0.28);
+      const alarm = near || { i: at, conf, life: 1 };
+      if (near) { near.i += (at - near.i) * 0.25; near.conf = Math.max(near.conf, conf); near.life = 1; } else alarms.push(alarm);
+      // say where you were heard, at most twice a second
+      if (hand !== null && performance.now() - said > 500) { said = performance.now(); msg.textContent = `Intrusion at ${metres(alarm.i).toLocaleString("en-IN")} m, confidence ${alarm.conf.toFixed(2)}`; }
+    };
+    const step = () => {
+      t++;
+      const idle = performance.now() - lastMove > 2500;
+      if (idle) { const i = N * (0.5 + 0.36 * Math.sin(t / 190)); if (t % 16 === 0) hit(i, 0.75); }   // a slow walker until you take over
+      for (let i = 0; i < N; i++) {
+        energy[i] *= 0.955;
+        wave[i] = (Math.random() - 0.5) * 0.05 + Math.sin(t * 1.1 + i * 1.7) * energy[i];
+        const v = Math.min(1, Math.abs(wave[i]) * 0.8 + energy[i] * 0.35 + Math.random() * 0.05), o = i * 4;
+        row.data[o] = 7 + 248 * Math.min(1, v * 1.5); row.data[o + 1] = 6 + 211 * v * v * 1.05; row.data[o + 2] = 10 + 150 * v * v * v; row.data[o + 3] = 255;
+      }
+      if (t % 2 === 0) { f.drawImage(fall, 0, 1); f.putImageData(row, 0, 0); }
+      detect();
+      alarms.forEach(a => { a.life -= 0.012; }); alarms = alarms.filter(a => a.life > 0);
+    };
+    const paint = () => {
+      const pad = 18, w = W - pad * 2, y = 96, top = 160, h = H - top - 34, x = i => pad + (i + 0.5) / N * w;
+      c.clearRect(0, 0, W, H);
+      c.imageSmoothingEnabled = true; c.drawImage(fall, pad, top, w, h);
+      c.strokeStyle = "#ffd9a0"; c.lineWidth = 1.8; c.beginPath();
+      for (let i = 0; i < N; i++) c[i ? "lineTo" : "moveTo"](x(i), y + wave[i] * 34);
+      c.stroke();
+      c.font = "14px Archivo, sans-serif"; c.fillStyle = "#b3a89d"; c.textBaseline = "alphabetic";
+      c.textAlign = "left"; c.fillText("Fiber", pad, 30); c.fillText("Vibration over the last few seconds", pad, top - 10);
+      for (let k = 0; k <= 4; k++) { c.textAlign = k === 0 ? "left" : k === 4 ? "right" : "center"; c.fillText((k * 1.2).toFixed(1).replace(".0", "") + " km", pad + w * k / 4, H - 12); }
+      c.textAlign = "center";
+      for (const a of alarms) {
+        const ax = x(a.i); c.globalAlpha = Math.min(1, a.life * 2);
+        c.strokeStyle = "#ff9a4d"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(ax, y - 38); c.lineTo(ax, top + h); c.stroke();
+        c.beginPath(); c.arc(ax, y, 9 + (1 - a.life) * 14, 0, 7); c.stroke();
+        const label = `${metres(a.i).toLocaleString("en-IN")} m · ${a.conf.toFixed(2)}`, lw = c.measureText(label).width + 18, lx = Math.max(pad + lw / 2, Math.min(W - pad - lw / 2, ax));
+        c.fillStyle = "#ff9a4d"; c.fillRect(lx - lw / 2, y - 62, lw, 25); c.fillStyle = "#1a0f06"; c.fillText(label, lx, y - 45);
+        c.globalAlpha = 1;
+      }
+    };
+    const loop = () => { raf = 0; if (!visible) return; step(); paint(); raf = requestAnimationFrame(loop); };
+    const feel = e => {
+      const r = cv.getBoundingClientRect(), i = (e.clientX - r.left - 18) / (r.width - 36) * N;
+      const speed = hand === null ? 4 : Math.abs(i - hand); hand = i; lastMove = performance.now();
+      hit(i, Math.min(0.7, 0.14 + speed * 0.16));
+      if (still) { for (let k = 0; k < 6; k++) step(); paint(); }
+    };
+    cv.addEventListener("pointermove", feel); cv.addEventListener("pointerdown", feel);
+    cv.addEventListener("pointerleave", () => { hand = null; });
+    if (matchMedia("(pointer: coarse)").matches) msg.textContent = "Drag your finger along the fiber.";
+    fit(); for (let k = 0; k < 300; k++) step(); paint();
+    addEventListener("resize", () => { fit(); paint(); });
+    document.fonts?.ready.then(paint);
+    if (!still) new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(cv);
+  }
+
+  /* ---------- GROCERY ---------- */
+  {
+    const ORDER = [
+      { hand: "साखर २ किलो", json: { category: "sugar", qty: 2, unit: "kg" }, match: [["Sugar M-30, loose, 1 kg", 96], ["Sugar S-30, loose, 1 kg", 88], ["Sugar cubes, 500 g", 54]] },
+      { hand: "तूर डाळ १ किलो", json: { category: "toor dal", qty: 1, unit: "kg" }, match: [["Toor dal, premium, 1 kg", 94], ["Toor dal, regular, 1 kg", 91], ["Chana dal, 1 kg", 62]] },
+      { hand: "शेंगदाणे अर्धा किलो", json: { category: "peanuts", qty: 0.5, unit: "kg" }, match: [["Peanuts, raw, 500 g", 95], ["Peanuts, roasted, 500 g", 83], ["Peanut chikki, 200 g", 47]] },
+      { hand: "चहा पावडर २५० ग्रॅम", json: { category: "tea powder", qty: 250, unit: "g" }, match: [["Tea powder, 250 g pack", 97], ["Tea powder, 500 g pack", 85], ["Masala tea, 250 g", 71]] },
+    ];
+    const lines = $("lines"), read = $("read");
+    const show = i => {
+      [...lines.children].forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+      const o = ORDER[i];
+      read.innerHTML = `<div><h4>The model returns</h4><pre>${esc(JSON.stringify(o.json, null, 2))}</pre></div><div><h4>The matcher ranks products</h4><ol>${o.match.map(([n, s]) => `<li><span>${esc(n)}</span><span>${s}</span><i style="--s:${s}%"></i></li>`).join("")}</ol></div>`;
+    };
+    ORDER.forEach((o, i) => { const b = el("button", "", esc(o.hand)); b.type = "button"; b.lang = "mr"; b.addEventListener("click", () => show(i)); lines.append(b); });
+    show(0);
+  }
+
+  /* ---------- GO / NO-GO ---------- */
+  {
+    const pad = $("pad"), shape = $("shape"), text = $("pad-text"), msg = $("game-msg");
+    const ROUNDS = 12;
+    let on = false, kind = null, shown = 0, pressed = false, armed = false;
+    const round = async go => {
+      shape.className = "shape blank"; kind = null; pressed = false;
+      await sleep(550 + Math.random() * 650);
+      shape.className = "shape " + (go ? "go" : "nogo"); kind = go; shown = performance.now();
+      const until = shown + 900; let rt = 0;
+      while (performance.now() < until) { if (pressed) { rt = pressed - shown; break; } await sleep(8); }
+      return rt;
+    };
+    const start = async () => {
+      on = true; text.textContent = "Get ready"; shape.className = "shape blank";
+      await sleep(700); text.textContent = " ";
+      const order = Array.from({ length: ROUNDS }, (_, i) => i >= 3);       // 3 hold-backs, 9 presses
+      do order.sort(() => Math.random() - 0.5); while (!order[0]);
+      const times = []; let missed = 0, slips = 0;
+      for (let i = 0; i < ROUNDS; i++) {
+        msg.textContent = `Round ${i + 1} of ${ROUNDS}`;
+        const rt = await round(order[i]);
+        if (order[i]) rt ? times.push(rt) : missed++; else if (rt) slips++;
+      }
+      const mean = times.length ? Math.round(times.reduce((a, b) => a + b) / times.length) : 0;
+      on = false; kind = null; shape.className = "shape"; armed = false;
+      text.textContent = mean ? `${mean} ms average reaction` : "No presses recorded";
+      msg.textContent = `${slips ? `${slips} of 3 squares pressed by mistake` : "Held back on all 3 squares"}${missed ? `, ${missed} circles missed` : ""}. Press to go again.`;
+      setTimeout(() => { armed = true; }, 900);                              // a late press shouldn't restart it
+    };
+    armed = true;
+    const press = () => { if (!on) { if (armed) start(); } else if (kind !== null && !pressed) pressed = performance.now(); };
+    pad.addEventListener("pointerdown", press);
+    pad.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); press(); } });
+    pad.addEventListener("click", e => { if (e.detail === 0 && !on) press(); });   // assistive tech
+  }
 
   /* ---------- GALLERY ---------- */
-  document.getElementById("gallery").innerHTML = PHOTOS.map(p => `
-    <figure>
-      ${p.video
-        ? `<video src="${esc(p.video)}" muted loop playsinline autoplay></video>`
-        : `<img src="${esc(p.src)}" alt="${esc(p.caption || "Travel photograph")}" loading="lazy">`}
+  $("gallery").innerHTML = PHOTOS.map(p => `
+    <figure class="${p.tall ? "tall" : ""}">
+      ${p.video ? `<video src="${esc(p.video)}" muted loop playsinline ${still ? "controls" : "autoplay"}></video>`
+                : `<img src="${esc(p.src)}" alt="${esc(p.caption || "Travel photograph")}" loading="lazy">`}
       ${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}
     </figure>`).join("");
-  const gal = document.getElementById("gallery");
-  const nav = document.getElementById("gal-nav");
-  if (PHOTOS.length > 1) nav.hidden = false;
-  const step = dir => gal.scrollBy({ left: dir * gal.clientWidth * 0.8, behavior: "smooth" });
-  document.getElementById("gal-prev").addEventListener("click", () => step(-1));
-  document.getElementById("gal-next").addEventListener("click", () => step(1));
-  gal.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
-  if (PORTFOLIO_URL) {
-    const l = document.getElementById("lens-link");
-    l.href = PORTFOLIO_URL; l.hidden = false;
-  }
-
-  document.getElementById("yr").textContent = new Date().getFullYear();
-
-  /* ---------- REVEAL ON SCROLL ---------- */
-  const revealObs = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("in"); revealObs.unobserve(e.target); }
-  }), { threshold: 0.08 });
-  document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
-
-  /* ---------- STARFIELD + BLACK HOLE ---------- */
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const cv = document.getElementById("sky"), ctx = cv.getContext("2d");
-  const voidEl = document.querySelector(".void");
-  let W = 0, H = 0, dpr = 1, stars = [], shots = [], disk = [], mx = 0, my = 0, tx = 0, ty = 0;
-  let bx = 0, by = 0, rs = 50;  // black-hole centre and shadow radius
-
-  // colour bins: hot white-gold near the hole → deep orange at the rim
-  const BINS = 10;
-  const binColor = Array.from({ length: BINS }, (_, i) => {
-    const t = i / (BINS - 1);
-    return `hsl(${38 - t * 20}, 100%, ${88 - t * 38}%)`;
-  });
-
-  const place = () => {
-    // centre the hole in the hero's empty column (measured at the top of the page)
-    const r = voidEl.getBoundingClientRect();
-    bx = r.left + r.width / 2;
-    by = r.top + scrollY + r.height / 2;
-    rs = Math.max(30, Math.min(r.width * 0.125, (r.height || r.width) * 0.15, 78));
-  };
-
-  const buildDisk = () => {
-    const n = W < 700 ? 900 : 1800;
-    disk = Array.from({ length: n }, () => {
-      const t = Math.random() ** 1.6;            // denser toward the inner edge
-      const r = 1.55 + t * 2.9;                  // in units of rs
-      return {
-        r, th: Math.random() * Math.PI * 2,
-        w: 0.9 / r ** 1.5,                       // Kepler-ish angular speed
-        bin: Math.min(BINS - 1, (t * BINS) | 0),
-        a: 0.35 + Math.random() * 0.65,
-        len: 1 + Math.random() * 2.6
-      };
-    }).sort((p, q) => p.bin - q.bin);
-  };
-
-  const resize = () => {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round((W * H) / 2600);
-    const tints = ["#ffffff", "#cfe9ff", "#ffe6d6", "#d9dcff", "#fff1d6"];
-    stars = Array.from({ length: n }, () => ({
-      x: Math.random() * W, y: Math.random() * H,
-      r: Math.random() ** 3 * 1.6 + 0.25,
-      z: Math.random() * 0.9 + 0.1,
-      tw: Math.random() * Math.PI * 2,
-      sp: Math.random() * 0.02 + 0.005,
-      c: tints[(Math.random() * tints.length) | 0]
-    }));
-    place();
-    buildDisk();
-  };
-  resize();
-  addEventListener("resize", resize);
-  addEventListener("pointermove", e => { tx = (e.clientX / W - 0.5) * 30; ty = (e.clientY / H - 0.5) * 30; });
-
-  const spawnShot = () => {
-    const a = Math.PI / 5 + Math.random() * 0.3;
-    shots.push({ x: Math.random() * W * 0.8, y: Math.random() * H * 0.4, vx: Math.cos(a) * 11, vy: Math.sin(a) * 11, life: 1 });
-  };
-
-  const TILT = 0.13;   // how edge-on the disk is seen
-
-  const RINGS = 34, RIN = 1.55, ROUT = 4.45;
-  // horizontal gradient: approaching (left) side brighter — relativistic beaming
-  const beam = (cx, r, a, col) => {
-    const g = ctx.createLinearGradient(cx - r, 0, cx + r, 0);
-    g.addColorStop(0, col(a * 1.6)); g.addColorStop(0.5, col(a * 0.9)); g.addColorStop(1, col(a * 0.35));
-    return g;
-  };
-  const ringCol = t => a => `hsla(${38 - t * 20},100%,${86 - t * 36}%,${Math.min(1, a)})`;
-  const smooth = (cx, cy, fade, part) => {
-    for (let i = 0; i < RINGS; i++) {
-      const t = i / (RINGS - 1), r = RIN + t * (ROUT - RIN);
-      const a = (0.42 * (1 - t) ** 1.3 + 0.03) * fade;
-      const col = ringCol(t);
-      if (part === "back" || part === "front") {
-        ctx.strokeStyle = beam(cx, r * rs, a * (part === "front" ? 1.45 : 0.8), col);
-        ctx.lineWidth = (part === "front" ? 1.4 : 1) + rs * 0.02 * (1 - t * 0.5);
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, r * rs, r * rs * TILT, 0, part === "back" ? Math.PI : 0, part === "back" ? 2 * Math.PI : Math.PI);
-        ctx.stroke();
-      } else {
-        // far side of the disk, bent over the top of the shadow and (faintly) under it
-        const R = rs * (1.12 + (r - RIN) * 0.34);
-        ctx.strokeStyle = beam(cx, R, a * 1.1, col);
-        ctx.lineWidth = rs * 0.34 * (ROUT - RIN) / RINGS + 0.6;
-        ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI, 2 * Math.PI); ctx.stroke();
-        if (t < 0.45) {
-          const R2 = rs * (1.05 + (r - RIN) * 0.09);
-          ctx.strokeStyle = beam(cx, R2, a * 0.4, col);
-          ctx.lineWidth = 0.8;
-          ctx.beginPath(); ctx.arc(cx, cy, R2, 0, Math.PI); ctx.stroke();
-        }
-      }
-    }
-  };
-
-  const drawHole = (cx, cy, fade) => {
-    // outer glow
-    let g = ctx.createRadialGradient(cx, cy, rs * 0.9, cx, cy, rs * 6);
-    g.addColorStop(0, `rgba(255,170,90,${0.22 * fade})`);
-    g.addColorStop(0.35, `rgba(255,120,60,${0.07 * fade})`);
-    g.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = g;
-    ctx.fillRect(cx - rs * 6, cy - rs * 6, rs * 12, rs * 12);
-
-    ctx.globalCompositeOperation = "lighter";
-    smooth(cx, cy, fade, "back");
-    smooth(cx, cy, fade, "lens");
-    let bin = -1;
-    // pass 0: far half of the disk (behind the hole)
-    // pass 1: far half again, lensed up and over the top / under the bottom
-    for (let pass = 0; pass < 2; pass++) {
-      bin = -1;
-      for (const p of disk) {
-        const s = Math.sin(p.th), c = Math.cos(p.th);
-        if (s > 0) continue;
-        if (p.bin !== bin) { bin = p.bin; ctx.fillStyle = binColor[bin]; }
-        const dop = 1 + 0.75 * -c;                         // approaching side brighter
-        if (pass === 0) {
-          ctx.globalAlpha = Math.min(1, p.a * dop * 0.3 * fade);
-          ctx.fillRect(cx + c * p.r * rs, cy + s * p.r * rs * TILT, p.len, 1.1);
-        } else {
-          const R = rs * (1.13 + (p.r - 1.55) * 0.36);
-          ctx.globalAlpha = Math.min(1, p.a * dop * 0.22 * fade);
-          ctx.fillRect(cx + c * R, cy + s * R, 1.3, 1.3);  // top arc
-          ctx.globalAlpha = Math.min(1, p.a * dop * 0.16 * fade);
-          const R2 = rs * (1.06 + (p.r - 1.55) * 0.1);
-          ctx.fillRect(cx + c * R2, cy - s * R2, 1.1, 1.1); // thin bottom arc
-        }
-      }
-    }
-
-    // shadow
-    ctx.globalCompositeOperation = "source-over";
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = "#000";
-    ctx.beginPath(); ctx.arc(cx, cy, rs, 0, 6.283); ctx.fill();
-
-    // photon ring
-    ctx.globalCompositeOperation = "lighter";
-    ctx.strokeStyle = `rgba(255,225,180,${0.85 * fade})`;
-    ctx.lineWidth = Math.max(1, rs * 0.035);
-    ctx.beginPath(); ctx.arc(cx, cy, rs * 1.03, 0, 6.283); ctx.stroke();
-    ctx.strokeStyle = `rgba(255,190,120,${0.25 * fade})`;
-    ctx.lineWidth = rs * 0.12;
-    ctx.beginPath(); ctx.arc(cx, cy, rs * 1.08, 0, 6.283); ctx.stroke();
-
-    // pass 2: near half of the disk, in front of the hole
-    smooth(cx, cy, fade, "front");
-    bin = -1;
-    for (const p of disk) {
-      const s = Math.sin(p.th), c = Math.cos(p.th);
-      if (s <= 0) continue;
-      if (p.bin !== bin) { bin = p.bin; ctx.fillStyle = binColor[bin]; }
-      ctx.globalAlpha = Math.min(1, p.a * (1 + 0.75 * -c) * 0.4 * fade);
-      ctx.fillRect(cx + c * p.r * rs, cy + s * p.r * rs * TILT, p.len, 1.2);
-    }
-    ctx.globalCompositeOperation = "source-over";
-    ctx.globalAlpha = 1;
-  };
-
-  const draw = (animate) => {
-    mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
-    const sc = scrollY * 0.15;
-    // the hole drifts up slowly as you scroll and stays faintly in view
-    const cx = bx, cy = by - Math.min(scrollY * 0.35, by - H * 0.3);
-    const fade = Math.max(0.3, 1 - scrollY / (H * 1.3));
-    const rs2 = rs * rs * 1.4;
-
-    ctx.clearRect(0, 0, W, H);
-    for (const s of stars) {
-      if (animate) s.tw += s.sp;
-      let x = s.x + mx * s.z;
-      let y = (s.y - sc * s.z) % H; if (y < 0) y += H;
-      y += my * s.z;
-      // gravitational lensing: push stars outward around the hole
-      const dx = x - cx, dy = y - cy, d2 = dx * dx + dy * dy;
-      if (d2 < rs * rs * 1.1) continue;
-      const k = 1 + rs2 / d2;
-      x = cx + dx * k; y = cy + dy * k;
-      ctx.globalAlpha = Math.max(0.05, 0.45 + Math.sin(s.tw) * 0.4);
-      ctx.fillStyle = s.c;
-      ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.283); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-
-    if (animate) for (const p of disk) p.th += p.w * 0.012;
-    drawHole(cx, cy, fade);
-
-    if (!animate) return;
-    if (Math.random() < 0.005) spawnShot();
-    shots = shots.filter(s => s.life > 0);
-    for (const s of shots) {
-      const g = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 9, s.y - s.vy * 9);
-      g.addColorStop(0, `rgba(255,255,255,${s.life})`);
-      g.addColorStop(1, "rgba(255,190,120,0)");
-      ctx.strokeStyle = g; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * 9, s.y - s.vy * 9); ctx.stroke();
-      s.x += s.vx; s.y += s.vy; s.life -= 0.018;
-    }
-  };
-
-  if (still) {
-    draw(false);
-    addEventListener("resize", () => draw(false));
-    addEventListener("scroll", () => draw(false), { passive: true });
-  } else {
-    const loop = () => { draw(true); requestAnimationFrame(loop); };
-    requestAnimationFrame(loop);
-  }
+  if (PORTFOLIO_URL) { $("lens-link").href = PORTFOLIO_URL; $("lens-link").hidden = false; }
+  $("yr").textContent = new Date().getFullYear();
 }

@@ -3,176 +3,342 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shivam Firodiya — Software Engineer</title>
-<meta name="description" content="Shivam Firodiya — full-stack engineer building enterprise platforms, healthcare products and LLM systems. Also a travel photographer and videographer.">
-<meta property="og:title" content="Shivam Firodiya — Software Engineer">
-<meta property="og:description" content="Full-stack engineer · Applied AI · Travel photographer. Open your eyes and see what you can with them before they close forever.">
+<title>Shivam Firodiya · AI agents and full-stack engineering</title>
+<meta name="description" content="Shivam Firodiya builds LLM agents that work inside enterprise software, and the full-stack platforms they run on. Associate Software Engineer at iauro Systems, Pune.">
+<link rel="canonical" href="https://shivv4m.github.io/">
+<meta property="og:title" content="Shivam Firodiya · AI agents and full-stack engineering">
+<meta property="og:description" content="LLM agents that work inside enterprise software, and the full-stack platforms they run on. Try them on the page.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#05060f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060f'/%3E%3Cellipse cx='32' cy='33' rx='29' ry='6' fill='%23ffb070'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23ffd9a8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='15.5' fill='%23000'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://shivv4m.github.io/">
+<meta property="og:image" content="https://shivv4m.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glowing black hole beside the name Shivam Firodiya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07060a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060a'/%3E%3Cellipse cx='32' cy='33' rx='29' ry='6' fill='%23ff9a4d'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23ffd9a0' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='15.5' fill='%23000'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Kalam:wght@400&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Shivam Firodiya",
+  "jobTitle": "Associate Software Engineer",
+  "worksFor": { "@type": "Organization", "name": "iauro Systems" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Pune", "addressCountry": "IN" },
+  "url": "https://shivv4m.github.io/",
+  "sameAs": ["https://www.linkedin.com/in/shivamf", "https://github.com/shivv4m", "https://codolio.com/profile/shivv4m"],
+  "knowsAbout": ["LLM agents", "Tool calling", "LLM guardrails and evaluation", "NestJS", "React", "Node.js", "Apache Kafka", "FastAPI"]
+}
+</script>
 </head>
 <body>
-
+<a class="skip" href="#agents">Skip to the work</a>
 <canvas id="sky" aria-hidden="true"></canvas>
-<div class="nebula" aria-hidden="true"></div>
 
-<header class="nav">
-  <a class="brand" href="#top" aria-label="Home">
-    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><ellipse cx="16" cy="16" rx="15" ry="3.2" fill="#ffb070"/><circle cx="16" cy="16" r="10" fill="none" stroke="#ffd9a8" stroke-width="2.4"/><circle cx="16" cy="16" r="8" fill="#000"/><path d="M1.5 16.6 Q16 20.5 30.5 16.6" stroke="#ffe2bd" stroke-width="2.4" fill="none"/></svg>
-    <span>Shivam</span>
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><ellipse cx="16" cy="16" rx="15" ry="3.2" fill="#ff9a4d"/><circle cx="16" cy="16" r="10" fill="none" stroke="#ffd9a0" stroke-width="2.4"/><circle cx="16" cy="16" r="8" fill="#000"/><path d="M1.5 16.6 Q16 20.5 30.5 16.6" stroke="#ffe2bd" stroke-width="2.4" fill="none"/></svg>
+    <span>Shivam Firodiya</span>
   </a>
-  <nav class="links">
-    <a href="#about">About</a>
-    <a href="#work">Missions</a>
-    <a href="#projects">Projects</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav class="links" id="links" aria-label="Sections">
+    <a href="#agents">AI agents</a>
+    <a href="#work">Projects</a>
+    <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
-    <a href="#lens">Lens</a>
-    <a href="#contact" class="pill">Contact</a>
+    <a href="#lens">Photography</a>
+    <a href="#contact">Contact</a>
+    <a class="cv" href="Shivam_Firodiya_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
   </nav>
 </header>
 
-<main id="top">
+<main>
 
   <!-- HERO -->
-  <section class="hero band">
-    <div class="hero-text">
-      <p class="kicker"><span class="dot"></span> Pune, India · Currently at iauro Systems</p>
-      <h1>Shivam<br>Firodiya</h1>
-      <p class="role">Full-stack engineer &amp; applied AI builder. Travel photographer when I'm off the grid.</p>
-      <blockquote class="quote">
-        “Open your eyes and see what you can with them before they close forever.”
-      </blockquote>
-      <div class="cta">
-        <a class="btn primary" href="#work">Explore my work</a>
-        <a class="btn" href="Shivam_Firodiya_Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+  <section class="hero" id="top">
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <h1>Shivam<br>Firodiya</h1>
+        <p class="pitch">I build AI agents that work inside enterprise software, and the full-stack platforms they run on.</p>
+        <p class="where">Associate Software Engineer at iauro Systems, Pune</p>
+        <div class="cta">
+          <a class="btn primary" href="#agents">Try the agents</a>
+          <a class="btn" href="Shivam_Firodiya_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+        </div>
       </div>
-      <div class="socials">
-        <a href="https://linkedin.com/in/shivamf" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/shivv4m" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://codolio.com/profile/shivv4m" target="_blank" rel="noopener">Codolio</a>
+      <ul class="proof">
+        <li><a href="#agents"><b>2 AI agents</b> for an EV manufacturer's platform, with 11 and 17 tools</a></li>
+        <li><a href="#fos"><b>188 tickets</b> closed on a real-time intrusion-monitoring platform, Oct–Dec 2026</a></li>
+        <li><a href="#grocery"><b>1 live billing app</b> that reads handwritten Marathi shopping lists</a></li>
+        <li><a href="#papers"><b>2 papers</b> published on IEEE Xplore</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- AGENTS -->
+  <section class="sheet" id="agents">
+    <div class="wrap">
+      <div class="head">
+        <h2>Two AI agents inside an EV manufacturer's platform</h2>
+        <p>ElectraEV takes a battery programme from first lead to production. The <b>Operations Agent</b> tells programme managers what is late, who is holding it and whether a design gate is ready for review. The <b>Sales Agent</b> answers from live leads and RFQs. Ask them something.</p>
+      </div>
+
+      <div class="console" id="console">
+        <div class="tabs" role="tablist" aria-label="Choose an agent">
+          <button role="tab" type="button" id="tab-ops" aria-controls="chat" aria-selected="true" data-agent="ops">Operations Agent <small>17 tools</small></button>
+          <button role="tab" type="button" id="tab-sales" aria-controls="chat" aria-selected="false" data-agent="sales" tabindex="-1">Sales Agent <small>11 tools</small></button>
+        </div>
+        <div class="chat" id="chat" role="tabpanel" aria-labelledby="tab-ops">
+          <div class="log" id="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
+          <div class="asks" id="asks"></div>
+        </div>
+        <div class="trace">
+          <h3>What happens underneath</h3>
+          <ol id="trace" tabindex="0" aria-label="Steps the agent took"></ol>
+        </div>
+      </div>
+      <noscript><p class="note">The agent replay needs JavaScript. The design notes below cover how both agents work.</p></noscript>
+      <p class="note">This is a replay with made-up records. The tools, refusals and confirmation steps follow the real agents, which read private client data and can't be opened to the public.</p>
+
+      <div class="notes">
+        <h3>How I built them</h3>
+        <dl>
+          <div><dt>The model doesn't judge</dt><dd>What counts as late, stuck or ready is worked out by a rules module in the backend, covered by 28 unit tests. The model picks which answer to fetch and puts it into words.</dd></div>
+          <div><dt>A person confirms every write</dt><dd>Reminders, escalations, risks and new leads appear as a card first. The browser can only confirm or cancel it, a double click can't send it twice, and unused cards expire after 24 hours.</dd></div>
+          <div><dt>Access follows the person</dt><dd>Every call carries the user's own sign-in. Outside the commercial group, lead tools are withheld, prices are stripped from tool results, and any amount left in an answer is blanked out.</dd></div>
+          <div><dt>Tested without the model</dt><dd>68 automated checks cover cards, limits, failed writes and the audit log, and run offline in seconds. Separate suites test guardrails and accuracy against a live model.</dd></div>
+          <div><dt>One runtime, two agents</dt><dd>Chat history, vector memory, streaming, charts and queues are shared. Each agent is a profile with its own tools and prompt. Plain Node.js and SQLite, with no npm dependencies.</dd></div>
+          <div><dt>Any model can sit behind it</dt><dd>It talks to any OpenAI-compatible API and runs gpt-oss-120b on Groq today. Requests queue in order, so a busy moment gives a clear message instead of a hang.</dd></div>
+        </dl>
+      </div>
+
+      <!-- PLATFORM -->
+      <div class="platform" id="electra">
+        <div class="plat-head">
+          <h3>The platform they work in</h3>
+          <a class="out" href="https://gateway.iauro.co/demo" target="_blank" rel="noopener">Open the live ElectraEV demo</a>
+        </div>
+        <p>I co-built ElectraEV (iSETU) end to end: about 169 REST endpoints, 15 NestJS modules, 32 MongoDB schemas and 29 React pages, covering this whole lifecycle.</p>
+        <ol class="rail" aria-label="Programme lifecycle">
+          <li>Lead</li><li>RFQ</li><li>Costing</li><li>PO</li><li>CFT</li>
+          <li class="g">DR0</li><li class="g">DR1</li><li class="g">DR2</li><li class="g">DR3</li><li class="g">DR4</li><li class="g">DR5</li><li class="g">DR6</li>
+        </ol>
+        <p class="tech">NestJS, React, MongoDB, Keycloak, BPMN (ioFlow), ExcelJS, Docker, Nginx</p>
+        <details>
+          <summary>What I built on ElectraEV</summary>
+          <ul>
+            <li><b>Workflows:</b> RFQ (v3–v7) with parallel BOM, part, design and homologation costing and pricing approvals, and a DR-gate workflow (v2–v9, 600+ stages), with build-and-validate scripts and webhook auto-deployment.</li>
+            <li><b>Task engine:</b> approvals, batch decisions, delegation and recall, send-back paths, and a reconciliation loop that restarts missed instances, re-syncs lost webhooks and detects engine deadlocks.</li>
+            <li><b>Programme management:</b> risk, issue and deviation registers with escalation and overdue reminders, gate-date change requests and plan versions, Gantt timelines, review meetings with minutes and .ics invites, and 38 email templates.</li>
+            <li><b>Finance and billing:</b> payment milestones tied to DR gates, invoicing blocked until a gate clears (with an audited Finance override), and cost booking with margin, budget, forecast and ageing analysis.</li>
+            <li><b>Reporting:</b> CXO dashboard and one-pager, gate-review PDF dossiers, CSV, XLSX and Excel Gantt exports, and a PTC Codebeamer integration that syncs risks and issues to engineering trackers.</li>
+            <li><b>Sign-in:</b> Keycloak SSO (PKCE, JWKS) with user provisioning, role mappings and access tiers, plus Active Directory (LDAPS) with certificate pinning.</li>
+            <li><b>Performance:</b> document preview for 10 MB+ files over HTTP Range and ETag. After a load test showed 13 s p95 at 150 concurrent users, I moved file serving to Nginx X-Accel-Redirect.</li>
+            <li><b>Delivery:</b> the public read-only demo and the client deployments, with Docker Compose, Nginx, registry releases, SSO fixes and runbooks.</li>
+          </ul>
+        </details>
       </div>
     </div>
-
-    <div class="void" aria-hidden="true"></div>
   </section>
 
-  <!-- STATS -->
-  <section class="stats band">
-    <div><b>3</b><span>enterprise client platforms shipped to</span></div>
-    <div><b>169</b><span>REST endpoints on ElectraEV, co-built end to end</span></div>
-    <div><b>2</b><span>IEEE Xplore publications</span></div>
-    <div><b>188</b><span>tickets closed on FOS in two months</span></div>
-  </section>
+  <!-- PROJECTS -->
+  <section class="sheet alt" id="work">
+    <div class="wrap">
+      <div class="head">
+        <h2>Three more you can try</h2>
+        <p>Each one is a small working model of the idea at the centre of the project.</p>
+      </div>
 
-  <!-- ABOUT -->
-  <section id="about" class="band about reveal">
-    <h2>Mission control</h2>
-    <div class="about-grid">
-      <p class="lead">I'm a full-stack engineer at <strong>iauro Systems</strong>. I co-built ElectraEV, an EV manufacturer's APQP and programme-management platform, end to end, and I develop FOS, a real-time fiber-optic intrusion-monitoring platform with Kafka event processing, offline maps, live cameras and edge AI.</p>
-      <p>Outside client work I build healthcare and LLM products: a Flutter/React cognitive-health platform, a live Claude/Gemini billing system that reads handwritten Marathi grocery lists, and clinical QA plus mobile security testing for a digital-health app. I graduated with a B.Tech in Computer Science &amp; Business Systems in 2026 and speak English, Hindi and some German (A2).</p>
+      <article class="piece" id="fos">
+        <div class="copy">
+          <h3>FOS: a fence that listens</h3>
+          <p class="lead">A fiber-optic cable feels footsteps along its length. FOS turns those vibrations into located intrusion alarms, live.</p>
+          <p>I work across the stack: Kafka consumers for model predictions, confidence thresholds, merging of nearby detections, and alarms pushed to each user over Socket.IO. About 440 REST routes over 39 PostgreSQL models.</p>
+          <p class="tech">Node.js, Express, PostgreSQL, Angular 19, Kafka, Socket.IO, WebRTC, FastAPI, Mapbox GL, NVIDIA Jetson</p>
+          <details>
+            <summary>What I built on FOS</summary>
+            <ul>
+              <li><b>Event pipeline:</b> Kafka consumers for ML predictions, fiber-cut and leak events, handled in a worker with zone and alarm thresholds, proximity merging across frames and a live-to-past region lifecycle.</li>
+              <li><b>Offline maps:</b> OpenStreetMap extracts converted with tilemaker and served by a self-hosted TileServer GL for sites with no internet. Online Mapbox is proxied so no token reaches the browser.</li>
+              <li><b>Cameras:</b> WebRTC (WHEP) live feeds with one shared media path for every viewer, ONVIF PTZ cameras with write-only credentials, and a LAN-restricted connection test.</li>
+              <li><b>Fiber audio:</b> live sound streamed from the Jetson over Socket.IO, with recording state, DSP filter validation and cleanup when the viewer leaves.</li>
+              <li><b>Models on the edge device:</b> presets and uploads, per-channel configuration, versioned saves and a time-zone-aware inference scheduler.</li>
+              <li><b>DAS Modbus Register:</b> permission checks, hex and range validation, single-flight locking, audit logging, read-back verification and 32 unit tests.</li>
+              <li><b>Security:</b> fixed 3 credential-exposure vulnerabilities, least-privilege sudoers, one active session per account, idle timeout and CSV formula-injection protection.</li>
+              <li><b>UAT:</b> closed 188 tickets across backend and frontend in Oct–Dec 2026, checking fixes on deployed edge devices.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="stage">
+          <canvas id="fiber" role="img" aria-label="Simulated vibration along a 4.8 kilometre fiber. Moving the pointer across it raises an intrusion alarm."></canvas>
+          <div class="stage-foot"><span id="fiber-msg" role="status">Walk your cursor along the fiber.</span><small>Simulation</small></div>
+        </div>
+      </article>
+
+      <article class="piece" id="grocery">
+        <div class="copy">
+          <h3>Grocery AI: handwriting to a bill</h3>
+          <p class="lead">A shop's customers send WhatsApp orders, often photos of handwritten Marathi lists. This app turns them into draft bills.</p>
+          <p>Claude or Gemini reads each line and returns structured JSON. A fuzzy matcher then picks the exact product out of 4,500, learning from staff corrections. I'm the only developer.</p>
+          <p class="tech">FastAPI, React 19, Claude API, Gemini API, Supabase, Docker, Render</p>
+          <a class="out" href="https://grocery-ai-ohlo.onrender.com" target="_blank" rel="noopener">Open the live app</a>
+          <p class="tech">It sleeps when idle, so the first load can take up to a minute.</p>
+          <details>
+            <summary>What I built on Grocery AI</summary>
+            <ul>
+              <li>Hybrid pipeline: an LLM with structured output and prompt caching for meaning, RapidFuzz for the exact item.</li>
+              <li>24 REST endpoints and 8 React pages with role-based logins and 80 mm thermal receipt printing.</li>
+              <li>A 4,500-item catalogue synced from MS Access, alongside the shop's legacy VB6 system.</li>
+              <li>An LLM evaluation harness and accuracy dashboard, with fallback across models.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="stage order">
+          <div class="paper-note" id="lines" role="group" aria-label="Handwritten order. Choose a line to see how it is read."></div>
+          <div class="read" id="read" aria-live="polite"></div>
+          <div class="stage-foot"><span>Pick a line to see how it's read.</span><small>Made-up order</small></div>
+        </div>
+      </article>
+
+      <article class="piece" id="neuro">
+        <div class="copy">
+          <h3>NeuroFuture: training attention</h3>
+          <p class="lead">A cognitive-health platform that measures and trains executive function, grounded in clinical research on perimenopause.</p>
+          <p>I built the Flutter app single-handedly, about 10,000 lines of Dart across 12 screens, and a full Go/No-Go task for web and mobile. Try a short one.</p>
+          <p class="tech">Flutter, Dart, React, Kotlin, Spring Boot, PostgreSQL, Supabase, Docker, Cloud Run</p>
+          <a class="out" href="https://cognitiveaaaa-262194771875.europe-west1.run.app/auth" target="_blank" rel="noopener">Open the live demo</a>
+          <details>
+            <summary>What I built on NeuroFuture</summary>
+            <ul>
+              <li>The Flutter app: sign-in, adaptive assessment, radar-chart results, streaks and insights.</li>
+              <li>A Go/No-Go inhibitory-control task in React and Spring Boot with 5 locales, ported to Flutter with tests.</li>
+              <li>The MindHer AI health-assistant chat UI, and the 460-line API contract shared by web and mobile.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="stage game">
+          <button type="button" class="pad" id="pad"><span class="shape" id="shape" aria-hidden="true"></span><span id="pad-text">Start</span></button>
+          <div class="stage-foot"><span id="game-msg" role="status">Press for the gold circle. Hold back for the blue square.</span><small>12 rounds</small></div>
+        </div>
+      </article>
+
+      <p class="earlier"><b>Earlier:</b> a document Q&amp;A API with RAG over 100+ page files (FastAPI, Pinecone, LLaMA-3 on Groq), a smart classroom system with face-recognition attendance (Flask, React, OpenCV, Azure), and a stock-news SMS alert service (Python, Twilio).</p>
     </div>
   </section>
 
   <!-- EXPERIENCE -->
-  <section id="work" class="band reveal">
-    <h2>Missions</h2>
-    <div class="timeline" id="timeline"></div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects" class="band reveal">
-    <h2>Constellations</h2>
-    <p class="sub">Products I've built end to end.</p>
-    <div class="cards" id="cards"></div>
-    <div class="earlier">
-      <h3>Earlier orbits</h3>
-      <ul>
-        <li><b>Intelligent Document Q&amp;A API</b> — FastAPI, Pinecone, Groq LLaMA-3 RAG over 100+ page documents.</li>
-        <li><b>Smart Classroom Management System</b> — Flask, React, OpenCV/TensorFlow face-recognition attendance, Azure.</li>
-        <li><b>Stock Trading News Alert System</b> — Python, Stock/News APIs, Twilio SMS.</li>
-      </ul>
+  <section class="sheet" id="experience">
+    <div class="wrap">
+      <div class="head"><h2>Experience</h2></div>
+      <div class="jobs">
+        <article class="job">
+          <div class="when">Jul 2026 – Present<br>Pune</div>
+          <div>
+            <h3>Associate Software Engineer, iauro Systems</h3>
+            <ul>
+              <li><a href="#electra">ElectraEV</a>: co-built the APQP and programme-management platform, then built its Sales and Operations agents.</li>
+              <li><a href="#fos">FOS</a>: full-stack engineer on the fiber-optic intrusion-monitoring platform. Also audited 4 HLD/LLD documents and submitted 269 corrections.</li>
+              <li>Adient, a seat-engineering and costing platform: delivered internationalisation across 247 frontend and 86 backend files, and pinned the API response format with contract tests.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when">Oct 2026 – Present<br>Remote</div>
+          <div>
+            <h3>Alpha Tester, Clinical QA and Mobile Security, <a href="https://yantir.com/" target="_blank" rel="noopener">Yantir</a></h3>
+            <p class="prev">Previously QA Intern, May – Jul 2026</p>
+            <ul>
+              <li>Ran a 50-check alpha test of an AI health companion's clinician portal and Android app, documenting 3 failures and 10 partial passes with evidence.</li>
+              <li>Tested AI lab-report analysis and triage with patient scenarios (type 2 diabetes, heart failure, orthopaedic) and flagged clinical-safety defects.</li>
+              <li>Assessed the APK against OWASP MASVS with MobSF, narrowing the output to 6 actionable findings.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when">Sep – Dec 2025<br>Pune</div>
+          <div>
+            <h3>AI/ML Intern, Tata Motors (Digital.ai)</h3>
+            <ul>
+              <li>Co-developed a vision-language pipeline that reads operator motions from assembly-line video, fine-tuning Moondream2 and InternVL2 with LoRA.</li>
+              <li>It automated a time-and-motion study that used to need frame-by-frame human observation.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
   <!-- SKILLS -->
-  <section id="skills" class="band reveal">
-    <h2>Instruments on board</h2>
-    <div class="skills" id="skills-grid"></div>
-  </section>
+  <section class="sheet alt" id="skills">
+    <div class="wrap">
+      <div class="head"><h2>Skills</h2></div>
+      <dl class="skills">
+        <div class="first"><dt>AI and agents</dt><dd>LLM agents, tool calling, human-in-the-loop writes, guardrails, LLM evaluation, vector memory, RAG (Pinecone), structured output, prompt caching, LoRA/PEFT fine-tuning, Claude, Gemini, Groq, Jetson edge inference, TensorFlow, OpenCV</dd></div>
+        <div><dt>Backend</dt><dd>Node.js, NestJS, Express, FastAPI, Flask, Django, Spring Boot, Socket.IO, WebRTC, BPMN</dd></div>
+        <div><dt>Frontend and mobile</dt><dd>React 18/19, Angular 19, Vite, Flutter, Mapbox GL, Plotly, Recharts, Web Workers</dd></div>
+        <div><dt>Data</dt><dd>MongoDB, PostgreSQL, Apache Kafka, Supabase, MySQL, SQLite</dd></div>
+        <div><dt>Security</dt><dd>Keycloak, OAuth 2.0/OIDC, JWT, TOTP 2FA, LDAPS, RBAC, OWASP MASVS, MobSF, SonarQube</dd></div>
+        <div><dt>Cloud and DevOps</dt><dd>Docker, Docker Compose, Nginx, Cloud Run, Render, Azure (AZ-900), Linux, systemd, Git, GitLab</dd></div>
+        <div><dt>Languages</dt><dd>JavaScript, TypeScript, Python, Dart, Kotlin, Java, SQL, C++</dd></div>
+      </dl>
 
-  <!-- PUBLICATIONS + EDUCATION -->
-  <section class="band two reveal">
-    <div>
-      <h2>Published</h2>
-      <a class="paper" href="https://ieeexplore.ieee.org/document/11649242" target="_blank" rel="noopener">
-        <span class="tag">IEEE Xplore</span>
-        <b>Integrated Smart Classroom Operations: Constraint-Aware Genetic Timetabling and Session-Synchronized Facial Attendance</b>
-        <small>N. Sathawane, S. Firodiya, S. Saikar, A. Dhuke, V. Rupnawar</small>
-      </a>
-      <a class="paper" href="https://ieeexplore.ieee.org/document/11371197" target="_blank" rel="noopener">
-        <span class="tag">IEEE Xplore</span>
-        <b>Smart Classroom Management Software for Enhanced Learning Environments</b>
-        <small>S. Firodiya, S. Saikar, A. Dhuke, V. Rupnawar</small>
-      </a>
-    </div>
-    <div>
-      <h2>Launch pad</h2>
-      <div class="edu">
-        <b>B.Tech, Computer Science &amp; Business Systems</b>
-        <span>JSPM's Rajarshi Shahu College of Engineering, Pune · Jun 2026</span>
+      <div class="two">
+        <div id="papers">
+          <h3>Published on IEEE Xplore</h3>
+          <a class="paper" href="https://ieeexplore.ieee.org/document/11649242" target="_blank" rel="noopener"><b>Integrated Smart Classroom Operations: Constraint-Aware Genetic Timetabling and Session-Synchronized Facial Attendance</b><small>N. Sathawane, S. Firodiya, S. Saikar, A. Dhuke, V. Rupnawar</small></a>
+          <a class="paper" href="https://ieeexplore.ieee.org/document/11371197" target="_blank" rel="noopener"><b>Smart Classroom Management Software for Enhanced Learning Environments</b><small>S. Firodiya, S. Saikar, A. Dhuke, V. Rupnawar</small></a>
+        </div>
+        <div>
+          <h3>Education and certifications</h3>
+          <p class="edu"><b>B.Tech, Computer Science and Business Systems</b><br>JSPM's Rajarshi Shahu College of Engineering, Pune, Jun 2026</p>
+          <ul class="certs">
+            <li><a href="https://drive.google.com/file/d/1SFzwV4LAESFC_Sc-8OQlWhmlRGRxNwdP/view" target="_blank" rel="noopener">Microsoft Certified: Azure Fundamentals (AZ-900)</a></li>
+            <li><a href="https://drive.google.com/file/d/13TP9H9zZnxqLMYKQtdipXHy-xRk8sNY7/view?usp=sharing" target="_blank" rel="noopener">Generative AI</a>, Intel</li>
+            <li><a href="https://ude.my/UC-f389699b-3464-4d63-99f0-a0fd2ce678bc" target="_blank" rel="noopener">100 Days of Code: Python Pro Bootcamp</a>, Udemy</li>
+            <li><a href="https://drive.google.com/file/d/1i1AhrhN1qCJmYTmZ45NriArh8lxyjwwz/view" target="_blank" rel="noopener">Networking Basics</a>, Cisco</li>
+            <li>Job simulations with J.P. Morgan (software engineering) and Accenture UK (developer and technology)</li>
+          </ul>
+          <p class="edu">Speaks English, Hindi and some German (A2).</p>
+        </div>
       </div>
-      <h3>Certifications</h3>
-      <ul class="certs">
-        <li>Microsoft Certified: Azure Fundamentals (AZ-900)</li>
-        <li>Generative AI — Intel</li>
-        <li>100 Days of Code: Python Pro Bootcamp — Udemy</li>
-        <li>Networking Basics — Cisco</li>
-        <li>Software Engineering Job Simulation — J.P. Morgan</li>
-        <li>Developer &amp; Technology Job Simulation — Accenture UK</li>
-      </ul>
     </div>
   </section>
 
   <!-- PHOTOGRAPHY -->
-  <section id="lens" class="band lens reveal">
-    <div class="lens-head">
-      <div class="aperture" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div>
-        <h2>Through the lens</h2>
-        <p class="sub">When I'm not writing code, I'm out travelling with a camera, shooting photos and films of the places I pass through. Same habit as engineering: notice the details other people walk past.</p>
+  <section class="lens" id="lens">
+    <div class="dawn">
+      <img src="photos/shot-2.jpg" alt="A thin orange line of light on the horizon before dawn, with town lights below" loading="lazy" width="1600" height="900">
+      <div class="wrap dawn-text">
+        <h2>Away from the desk, I chase light</h2>
+        <p>I travel with a camera and shoot photos and films of the places I pass through. It's the same habit as engineering: notice the details other people walk past.</p>
         <a class="btn" id="lens-link" href="#" target="_blank" rel="noopener" hidden>See the full portfolio</a>
       </div>
     </div>
-    <div class="gallery" id="gallery" tabindex="0" aria-label="Photo gallery, use arrow keys to scroll"></div>
-    <div class="gal-nav" id="gal-nav" hidden>
-      <button id="gal-prev" type="button" aria-label="Previous photos">←</button>
-      <button id="gal-next" type="button" aria-label="Next photos">→</button>
-    </div>
+    <div class="wrap"><div class="gallery" id="gallery"></div></div>
   </section>
 
   <!-- CONTACT -->
-  <section id="contact" class="band contact reveal">
-    <h2>Open a channel</h2>
-    <p class="sub">Hiring, collaborating, or planning a shoot? I'd like to hear from you.</p>
-    <a class="mail" href="mailto:shivamfirodiya187@gmail.com">shivamfirodiya187@gmail.com</a>
-    <div class="socials big">
-      <a href="https://linkedin.com/in/shivamf" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/shivv4m" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://codolio.com/profile/shivv4m" target="_blank" rel="noopener">Codolio</a>
-      <a href="Shivam_Firodiya_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+  <section class="contact" id="contact">
+    <div class="pupil">
+      <blockquote>“Open your eyes and see what you can with them before they close forever.”</blockquote>
+      <h2>Let's talk</h2>
+      <a class="mail" href="mailto:shivamfirodiya187@gmail.com">shivamfirodiya187@gmail.com</a>
+      <p class="socials">
+        <a href="https://www.linkedin.com/in/shivamf" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/shivv4m" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://codolio.com/profile/shivv4m" target="_blank" rel="noopener">Codolio</a>
+        <a href="Shivam_Firodiya_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </p>
     </div>
+    <footer>© <span id="yr">2026</span> Shivam Firodiya. The black hole is ray-traced live in your browser.</footer>
   </section>
 </main>
 
-<footer class="band foot">
-  <p>“Open your eyes and see what you can with them before they close forever.”</p>
-  <small>© <span id="yr"></span> Shivam Firodiya · Built under a sky full of stars</small>
-</footer>
-
+<script src="blackhole.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
