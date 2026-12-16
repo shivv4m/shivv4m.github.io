@@ -2,6 +2,7 @@
    For every pixel a photon is followed backwards through Schwarzschild space-time
    (units: the event horizon is at r = 1). Light that falls in is the shadow, light that
    crosses the disk picks up its glow, and the rest lands on the bent star field.
+   The same sky, mist and stars, carries on behind the whole page.
    At load it opens like an eye; at the foot of the page it is seen from above, as an iris. */
 (() => {
   const canvas = document.getElementById("sky");
@@ -18,6 +19,7 @@ precision highp float;
 uniform vec2 uRes, uCenter;      // px, centre from bottom-left
 uniform float uUnit;             // px per horizon radius
 uniform float uTime, uTilt, uRoll, uOpen, uIris, uGain;
+uniform float uPx, uScroll, uSky;    // device px per css px, sky offset, sky brightness
 const float RIN = 2.7, ROUT = 10.5, FAR = 24.0, SPHERE = 13.0;
 
 float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
@@ -36,8 +38,8 @@ float gas(float a, float r){
        + noise(vec2(u * 46., r * 13. + 3.), 46.) * .22;
 }
 vec3 heat(float t){            // 0 inner edge, 1 outer edge
-  vec3 c = mix(vec3(1., .86, .62), vec3(1., .55, .18), smoothstep(0., .30, t));
-  return mix(c, vec3(.66, .15, .04), smoothstep(.22, 1., t));
+  vec3 c = mix(vec3(.90, .95, 1.), vec3(.46, .66, 1.), smoothstep(0., .36, t));
+  return mix(c, vec3(.11, .20, .50), smoothstep(.25, 1., t));
 }
 vec4 disk(vec3 q, vec3 dir){
   float r = length(q.xz);
@@ -57,17 +59,25 @@ vec4 disk(vec3 q, vec3 dir){
   float lum = pow(RIN / r, 1.75) * pow(g, 2.6) * 2.7;
   return vec4(heat(t) * lum * (dens * 1.15 + edge * .10), clamp(dens * 1.05, 0., .94));
 }
-vec3 stars(vec3 d){
-  vec3 c = vec3(0.);
-  for (int k = 0; k < 2; k++) {
-    float N = k == 0 ? 46. : 95.;
-    vec3 p = d * N, i = floor(p); float h = hash3(i + float(k) * 17.);
-    if (h > (k == 0 ? .955 : .945)) {
-      vec3 o = vec3(hash3(i + 3.1), hash3(i + 5.7), hash3(i + 9.2)) * .5 - .25;
-      float s = smoothstep(k == 0 ? .10 : .13, 0., length(fract(p) - .5 - o));
-      c += s * mix(vec3(.62, .76, 1.), vec3(1., .86, .70), hash3(i + 1.3)) * (k == 0 ? 1.3 : .6);
-    }
-  }
+// one layer of stars: a grid of cells, some holding a star of fixed pixel size
+vec3 layer(vec2 p, float cell, float odds, float size, float seed){
+  vec2 q = p / cell, i = floor(q); float h = hash(i + seed);
+  if (h > odds) return vec3(0.);
+  vec2 o = .2 + .6 * vec2(hash(i + seed + 11.), hash(i + seed + 23.));
+  float d = length(fract(q) - o) * cell, k = h / odds;
+  float tw = .72 + .28 * sin(uTime * (.5 + 1.6 * hash(i + seed + 5.)) + k * 40.);
+  float core = smoothstep(size, 0., d), halo = exp(-d * d / (size * size * 9.)) * .20;
+  return mix(vec3(.60, .76, 1.), vec3(1., .99, .97), hash(i + seed + 31.)) * (core + halo) * tw * (.35 + .65 * k);
+}
+vec3 heavens(vec2 p){
+  vec2 m = p / 620.; float mist = 0., amp = .5;
+  m += vec2(uTime * .003, 0.);
+  for (int k = 0; k < 4; k++) { mist += amp * noise(m, 4096.); m = m * 2.03 + 7.7; amp *= .5; }
+  mist = smoothstep(.36, .86, mist);
+  vec3 c = mix(vec3(.05, .09, .20), vec3(.20, .30, .48), mist) * mist * .62;
+  c += layer(p, 24., .20, 1.0, 1.) * .75 * (.55 + mist);
+  c += layer(p, 64., .34, 1.55, 71.) * 1.35;
+  c += layer(p, 190., .38, 2.5, 137.) * 1.7;
   return c;
 }
 void main(){
@@ -98,18 +108,23 @@ void main(){
       glow += h * exp(-abs(q.y) * 2.6) * alpha / (1. + n2 * .22);
       p = q;
     }
-  } else {
-    vec3 near = ro - rd * b; float d = length(near);
-    v = normalize(rd - near / d * (1.6 / d));
-  }
-  col += vec3(1., .50, .20) * glow * .085;
-  if (!fell) col += stars(normalize(v)) * alpha;
+  }                       // rays that miss the sphere go straight on, which joins up at its edge
+  col += vec3(.30, .52, 1.) * glow * .085;
   col *= uGain;
+  vec3 sky = vec3(0.);
+  if (!fell) {
+    // where the bent ray lands on the sky, in screen space, so the stars run on below the hero
+    v = normalize(v);
+    vec2 bend = vec2(dot(v, rt), dot(v, up)) / max(.2, dot(v, f)) - vec2(dot(rd, rt), dot(rd, up)) / dot(rd, f);
+    vec2 s = uv + bend * 9.;
+    s = mat2(cr, sr, -sr, cr) * s;
+    sky = heavens((uCenter + s * uUnit) / uPx + vec2(0., -uScroll)) * alpha * uSky;
+  }
   // eyelids
   float lx = lid.x / 17., H = uOpen * uOpen * 34. * max(0., 1. - lx * lx * (1. - uOpen)) + .02;
   col *= smoothstep(H, H * .55, abs(lid.y));
   col = 1. - exp(-col * 1.25);
-  col = pow(col, vec3(.86)) + vec3(.027, .023, .035);
+  col = pow(col, vec3(.86)) + sky * mix(.35, 1., uOpen) + vec3(.018, .025, .046);
   col += (hash(gl_FragCoord.xy + fract(uTime)) - .5) / 200.;
   gl_FragColor = vec4(col, 1.);
 }`;
@@ -125,7 +140,7 @@ void main(){
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, "p");
   gl.vertexAttribPointer(gl.getAttribLocation(prog, "p"), 2, gl.FLOAT, false, 0, 0);
-  const U = {}; for (const n of ["Res", "Center", "Unit", "Time", "Tilt", "Roll", "Open", "Iris", "Gain"]) U[n] = gl.getUniformLocation(prog, "u" + n);
+  const U = {}; for (const n of ["Res", "Center", "Unit", "Time", "Tilt", "Roll", "Open", "Iris", "Gain", "Px", "Scroll", "Sky"]) U[n] = gl.getUniformLocation(prog, "u" + n);
 
   let W = 0, H = 0, scale = Math.min(devicePixelRatio || 1, 1.5), px = 0, py = 0, sx = 0, sy = 0;
   const size = () => {
@@ -147,31 +162,36 @@ void main(){
       const seen = Math.min(1, (H - rEnd.top) / Math.min(H, rEnd.height));
       cx = W / 2; cy = rEnd.top + rEnd.height / 2;
       unit = W > 700 ? Math.min(W * .115, H * .115) : Math.min(W * .172, H * .115);
-      tilt = 1.2 + .27 * ease(seen); roll = 0; open = still ? 1 : .25 + .75 * ease(seen * 1.1); iris = 1; gain = .5;
+      tilt = 1.2 + .27 * ease(seen); roll = 0; open = still ? 1 : .25 + .75 * ease(seen * 1.1); iris = 1; gain = .55;
     } else {
       const s = Math.min(1, Math.max(0, scrollY / H)), intro = still ? 1 : ease(t / 2.6);
-      cx = W * (wide ? .735 : .5); cy = H * (wide ? .46 : .25) - scrollY * .55;
+      cx = W * (wide ? .735 : .5); cy = H * (wide ? .46 : .25) - scrollY;
       unit = wide ? Math.min(W * .0285, H * .05) : Math.min(W * .05, H * .03);
-      tilt = .012 + .125 * intro + s * .5 + sy * .03; roll = -.16 * intro + sx * .02;
-      open = still ? 1 : .03 + .97 * ease((t - .15) / 2.2); gain = 1 - s * .55;
+      tilt = .012 + .125 * intro + s * .3 + sy * .03; roll = -.16 * intro + sx * .02;
+      open = still ? 1 : .03 + .97 * ease((t - .15) / 2.2); gain = 1;
     }
     gl.uniform2f(U.Res, canvas.width, canvas.height);
     gl.uniform2f(U.Center, cx * scale, (H - cy) * scale);
     gl.uniform1f(U.Unit, unit * scale); gl.uniform1f(U.Time, still ? 6 : t + 6);
     gl.uniform1f(U.Tilt, tilt); gl.uniform1f(U.Roll, roll); gl.uniform1f(U.Open, open);
     gl.uniform1f(U.Iris, iris); gl.uniform1f(U.Gain, gain);
+    gl.uniform1f(U.Px, scale); gl.uniform1f(U.Scroll, still ? 0 : scrollY * .12);
+    gl.uniform1f(U.Sky, atEnd ? 1 : 1 - .58 * Math.min(1, Math.max(0, scrollY / H)));   // quieter behind text
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
-  // draw only while the hero or the ending is on screen
-  const visible = new Set(); let raf = 0, last = 0, slow = 0, frames = 0, frozen = still;
+  // full frame rate while the hole is on screen or the page is moving; a calm 20 fps for the stars otherwise
+  let raf = 0, last = 0, drawn = 0, at = -1, slow = 0, frames = 0, frozen = still;
   const tick = now => {
     raf = 0;
-    if (!visible.size || document.hidden) return;
-    sx += (px - sx) * .05; sy += (py - sy) * .05;
-    render(now);
+    if (document.hidden) return;
+    const hole = scrollY < H || end.getBoundingClientRect().top < H;
+    if (hole || scrollY !== at || now - drawn > 50) {
+      sx += (px - sx) * .05; sy += (py - sy) * .05;
+      render(now); drawn = now; at = scrollY;
+    }
     // lower the resolution on machines that cannot keep up, and stop animating as a last resort
-    if (last && now - last < 400) { slow += now - last; frames++; }
+    if (hole && last && now - last < 400) { slow += now - last; frames++; }
     last = now;
     if (frames === 24) {
       const avg = slow / frames; slow = frames = 0;
@@ -181,20 +201,10 @@ void main(){
     if (!frozen) raf = requestAnimationFrame(tick);
   };
   const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
-  new IntersectionObserver(es => {
-    es.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target));
-    canvas.style.visibility = visible.size ? "visible" : "hidden";
-    wake();
-  }).observe(hero);
-  new IntersectionObserver(es => {
-    es.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target));
-    canvas.style.visibility = visible.size ? "visible" : "hidden";
-    wake();
-  }).observe(end);
   addEventListener("resize", () => { size(); wake(); });
   addEventListener("scroll", () => { if (frozen) wake(); }, { passive: true });
   document.addEventListener("visibilitychange", wake);
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); frozen = true; fail(); });
   if (!still) addEventListener("pointermove", e => { px = e.clientX / W - .5; py = e.clientY / H - .5; }, { passive: true });
-  size();
+  size(); wake();
 })();

@@ -36,6 +36,16 @@ const PHOTOS = [
   }), { rootMargin: "-45% 0px -50% 0px" });
   ["agents", "work", "experience", "skills", "lens", "contact"].forEach(id => here.observe($(id)));
 
+  /* ---------- WHAT I BUILT ----------
+     Everything shows on larger screens. On phones, long lists show three and a button for the rest. */
+  document.querySelectorAll(".built").forEach(box => {
+    const n = box.querySelectorAll("li").length - 3;
+    if (n < 2) return;
+    const b = el("button", "more", `Show ${n} more`); b.type = "button";
+    b.addEventListener("click", () => { box.classList.remove("short"); box.querySelectorAll("li")[3].scrollIntoView({ block: "center" }); });
+    box.classList.add("short"); box.append(b);
+  });
+
   /* ---------- AGENT REPLAY ----------
      Records are invented. Tool names, the refusals, the 6-hour reminder cooldown and the
      confirm step follow the real Sales and Operations agents.
@@ -201,7 +211,7 @@ const PHOTOS = [
     const cv = $("fiber"), c = cv.getContext("2d"), msg = $("fiber-msg");
     const N = 220, KM = 4800, wave = new Float32Array(N), energy = new Float32Array(N);
     const ROWS = 130, fall = Object.assign(document.createElement("canvas"), { width: N, height: ROWS }), f = fall.getContext("2d");
-    f.fillStyle = "#07060a"; f.fillRect(0, 0, N, ROWS);
+    f.fillStyle = "#060912"; f.fillRect(0, 0, N, ROWS);
     const row = f.createImageData(N, 1);
     let W = 0, H = 0, hand = null, lastMove = 0, alarms = [], visible = false, raf = 0, t = 0, said = 0;
     const metres = i => Math.round(i / N * KM / 10) * 10;
@@ -226,7 +236,7 @@ const PHOTOS = [
         energy[i] *= 0.955;
         wave[i] = (Math.random() - 0.5) * 0.05 + Math.sin(t * 1.1 + i * 1.7) * energy[i];
         const v = Math.min(1, Math.abs(wave[i]) * 0.8 + energy[i] * 0.35 + Math.random() * 0.05), o = i * 4;
-        row.data[o] = 7 + 248 * Math.min(1, v * 1.5); row.data[o + 1] = 6 + 211 * v * v * 1.05; row.data[o + 2] = 10 + 150 * v * v * v; row.data[o + 3] = 255;
+        row.data[o] = 6 + 215 * v * v; row.data[o + 1] = 9 + 225 * Math.pow(v, 1.35); row.data[o + 2] = 18 + 237 * Math.min(1, v * 1.5); row.data[o + 3] = 255;
       }
       if (t % 2 === 0) { f.drawImage(fall, 0, 1); f.putImageData(row, 0, 0); }
       detect();
@@ -236,19 +246,19 @@ const PHOTOS = [
       const pad = 18, w = W - pad * 2, y = 96, top = 160, h = H - top - 34, x = i => pad + (i + 0.5) / N * w;
       c.clearRect(0, 0, W, H);
       c.imageSmoothingEnabled = true; c.drawImage(fall, pad, top, w, h);
-      c.strokeStyle = "#ffd9a0"; c.lineWidth = 1.8; c.beginPath();
+      c.strokeStyle = "#d3e3ff"; c.lineWidth = 1.8; c.beginPath();
       for (let i = 0; i < N; i++) c[i ? "lineTo" : "moveTo"](x(i), y + wave[i] * 34);
       c.stroke();
-      c.font = "14px Archivo, sans-serif"; c.fillStyle = "#b3a89d"; c.textBaseline = "alphabetic";
+      c.font = "14px Archivo, sans-serif"; c.fillStyle = "#a9b6cc"; c.textBaseline = "alphabetic";
       c.textAlign = "left"; c.fillText("Fiber", pad, 30); c.fillText("Vibration over the last few seconds", pad, top - 10);
       for (let k = 0; k <= 4; k++) { c.textAlign = k === 0 ? "left" : k === 4 ? "right" : "center"; c.fillText((k * 1.2).toFixed(1).replace(".0", "") + " km", pad + w * k / 4, H - 12); }
       c.textAlign = "center";
       for (const a of alarms) {
         const ax = x(a.i); c.globalAlpha = Math.min(1, a.life * 2);
-        c.strokeStyle = "#ff9a4d"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(ax, y - 38); c.lineTo(ax, top + h); c.stroke();
+        c.strokeStyle = "#ff9a8c"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(ax, y - 38); c.lineTo(ax, top + h); c.stroke();
         c.beginPath(); c.arc(ax, y, 9 + (1 - a.life) * 14, 0, 7); c.stroke();
         const label = `${metres(a.i).toLocaleString("en-IN")} m · ${a.conf.toFixed(2)}`, lw = c.measureText(label).width + 18, lx = Math.max(pad + lw / 2, Math.min(W - pad - lw / 2, ax));
-        c.fillStyle = "#ff9a4d"; c.fillRect(lx - lw / 2, y - 62, lw, 25); c.fillStyle = "#1a0f06"; c.fillText(label, lx, y - 45);
+        c.fillStyle = "#ff9a8c"; c.fillRect(lx - lw / 2, y - 62, lw, 25); c.fillStyle = "#1c0a08"; c.fillText(label, lx, y - 45);
         c.globalAlpha = 1;
       }
     };

@@ -13,10 +13,10 @@
 <meta property="og:image" content="https://shivv4m.github.io/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A glowing black hole beside the name Shivam Firodiya">
+<meta property="og:image:alt" content="A blue-white black hole among stars beside the name Shivam Firodiya">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#07060a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060a'/%3E%3Cellipse cx='32' cy='33' rx='29' ry='6' fill='%23ff9a4d'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23ffd9a0' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='15.5' fill='%23000'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Cellipse cx='32' cy='33' rx='29' ry='6' fill='%238fb4f0'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23d3e3ff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='15.5' fill='%23000'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Kalam:wght@400&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@
 
 <header class="nav" id="nav">
   <a class="brand" href="#top">
-    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><ellipse cx="16" cy="16" rx="15" ry="3.2" fill="#ff9a4d"/><circle cx="16" cy="16" r="10" fill="none" stroke="#ffd9a0" stroke-width="2.4"/><circle cx="16" cy="16" r="8" fill="#000"/><path d="M1.5 16.6 Q16 20.5 30.5 16.6" stroke="#ffe2bd" stroke-width="2.4" fill="none"/></svg>
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><ellipse cx="16" cy="16" rx="15" ry="3.2" fill="#8fb4f0"/><circle cx="16" cy="16" r="10" fill="none" stroke="#d3e3ff" stroke-width="2.4"/><circle cx="16" cy="16" r="8" fill="#000"/><path d="M1.5 16.6 Q16 20.5 30.5 16.6" stroke="#eaf2ff" stroke-width="2.4" fill="none"/></svg>
     <span>Shivam Firodiya</span>
   </a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
@@ -128,19 +128,19 @@
           <li class="g">DR0</li><li class="g">DR1</li><li class="g">DR2</li><li class="g">DR3</li><li class="g">DR4</li><li class="g">DR5</li><li class="g">DR6</li>
         </ol>
         <p class="tech">NestJS, React, MongoDB, Keycloak, BPMN (ioFlow), ExcelJS, Docker, Nginx</p>
-        <details>
-          <summary>What I built on ElectraEV</summary>
+        <div class="built">
+          <h4>What I built</h4>
           <ul>
-            <li><b>Workflows:</b> RFQ (v3–v7) with parallel BOM, part, design and homologation costing and pricing approvals, and a DR-gate workflow (v2–v9, 600+ stages), with build-and-validate scripts and webhook auto-deployment.</li>
-            <li><b>Task engine:</b> approvals, batch decisions, delegation and recall, send-back paths, and a reconciliation loop that restarts missed instances, re-syncs lost webhooks and detects engine deadlocks.</li>
-            <li><b>Programme management:</b> risk, issue and deviation registers with escalation and overdue reminders, gate-date change requests and plan versions, Gantt timelines, review meetings with minutes and .ics invites, and 38 email templates.</li>
-            <li><b>Finance and billing:</b> payment milestones tied to DR gates, invoicing blocked until a gate clears (with an audited Finance override), and cost booking with margin, budget, forecast and ageing analysis.</li>
-            <li><b>Reporting:</b> CXO dashboard and one-pager, gate-review PDF dossiers, CSV, XLSX and Excel Gantt exports, and a PTC Codebeamer integration that syncs risks and issues to engineering trackers.</li>
-            <li><b>Sign-in:</b> Keycloak SSO (PKCE, JWKS) with user provisioning, role mappings and access tiers, plus Active Directory (LDAPS) with certificate pinning.</li>
-            <li><b>Performance:</b> document preview for 10 MB+ files over HTTP Range and ETag. After a load test showed 13 s p95 at 150 concurrent users, I moved file serving to Nginx X-Accel-Redirect.</li>
-            <li><b>Delivery:</b> the public read-only demo and the client deployments, with Docker Compose, Nginx, registry releases, SSO fixes and runbooks.</li>
+            <li><b>Workflows</b>RFQ (v3–v7) with parallel BOM, part, design and homologation costing and pricing approvals, and a DR-gate workflow (v2–v9, 600+ stages), with build-and-validate scripts and webhook auto-deployment.</li>
+            <li><b>Task engine</b>Approvals, batch decisions, delegation and recall, send-back paths, and a reconciliation loop that restarts missed instances, re-syncs lost webhooks and detects engine deadlocks.</li>
+            <li><b>Programme management</b>Risk, issue and deviation registers with escalation and overdue reminders, gate-date change requests and plan versions, Gantt timelines, review meetings with minutes and .ics invites, and 38 email templates.</li>
+            <li><b>Finance and billing</b>Payment milestones tied to DR gates, invoicing blocked until a gate clears (with an audited Finance override), and cost booking with margin, budget, forecast and ageing analysis.</li>
+            <li><b>Reporting</b>CXO dashboard and one-pager, gate-review PDF dossiers, CSV, XLSX and Excel Gantt exports, and a PTC Codebeamer integration that syncs risks and issues to engineering trackers.</li>
+            <li><b>Sign-in</b>Keycloak SSO (PKCE, JWKS) with user provisioning, role mappings and access tiers, plus Active Directory (LDAPS) with certificate pinning.</li>
+            <li><b>Performance</b>Document preview for 10 MB+ files over HTTP Range and ETag. After a load test showed 13 s p95 at 150 concurrent users, I moved file serving to Nginx X-Accel-Redirect.</li>
+            <li><b>Delivery</b>The public read-only demo and the client deployments, with Docker Compose, Nginx, registry releases, SSO fixes and runbooks.</li>
           </ul>
-        </details>
+        </div>
       </div>
     </div>
   </section>
@@ -159,24 +159,24 @@
           <p class="lead">A fiber-optic cable feels footsteps along its length. FOS turns those vibrations into located intrusion alarms, live.</p>
           <p>I work across the stack: Kafka consumers for model predictions, confidence thresholds, merging of nearby detections, and alarms pushed to each user over Socket.IO. About 440 REST routes over 39 PostgreSQL models.</p>
           <p class="tech">Node.js, Express, PostgreSQL, Angular 19, Kafka, Socket.IO, WebRTC, FastAPI, Mapbox GL, NVIDIA Jetson</p>
-          <details>
-            <summary>What I built on FOS</summary>
-            <ul>
-              <li><b>Event pipeline:</b> Kafka consumers for ML predictions, fiber-cut and leak events, handled in a worker with zone and alarm thresholds, proximity merging across frames and a live-to-past region lifecycle.</li>
-              <li><b>Offline maps:</b> OpenStreetMap extracts converted with tilemaker and served by a self-hosted TileServer GL for sites with no internet. Online Mapbox is proxied so no token reaches the browser.</li>
-              <li><b>Cameras:</b> WebRTC (WHEP) live feeds with one shared media path for every viewer, ONVIF PTZ cameras with write-only credentials, and a LAN-restricted connection test.</li>
-              <li><b>Fiber audio:</b> live sound streamed from the Jetson over Socket.IO, with recording state, DSP filter validation and cleanup when the viewer leaves.</li>
-              <li><b>Models on the edge device:</b> presets and uploads, per-channel configuration, versioned saves and a time-zone-aware inference scheduler.</li>
-              <li><b>DAS Modbus Register:</b> permission checks, hex and range validation, single-flight locking, audit logging, read-back verification and 32 unit tests.</li>
-              <li><b>Security:</b> fixed 3 credential-exposure vulnerabilities, least-privilege sudoers, one active session per account, idle timeout and CSV formula-injection protection.</li>
-              <li><b>UAT:</b> closed 188 tickets across backend and frontend in Oct–Dec 2026, checking fixes on deployed edge devices.</li>
-            </ul>
-          </details>
         </div>
         <div class="stage">
           <canvas id="fiber" role="img" aria-label="Simulated vibration along a 4.8 kilometre fiber. Moving the pointer across it raises an intrusion alarm."></canvas>
           <div class="stage-foot"><span id="fiber-msg" role="status">Walk your cursor along the fiber.</span><small>Simulation</small></div>
         </div>
+        <div class="built">
+          <h4>What I built</h4>
+            <ul>
+              <li><b>Event pipeline</b>Kafka consumers for ML predictions, fiber-cut and leak events, handled in a worker with zone and alarm thresholds, proximity merging across frames and a live-to-past region lifecycle.</li>
+              <li><b>Offline maps</b>OpenStreetMap extracts converted with tilemaker and served by a self-hosted TileServer GL for sites with no internet. Online Mapbox is proxied so no token reaches the browser.</li>
+              <li><b>Cameras</b>WebRTC (WHEP) live feeds with one shared media path for every viewer, ONVIF PTZ cameras with write-only credentials, and a LAN-restricted connection test.</li>
+              <li><b>Fiber audio</b>Live sound streamed from the Jetson over Socket.IO, with recording state, DSP filter validation and cleanup when the viewer leaves.</li>
+              <li><b>Models on the edge device</b>Presets and uploads, per-channel configuration, versioned saves and a time-zone-aware inference scheduler.</li>
+              <li><b>DAS Modbus Register</b>Permission checks, hex and range validation, single-flight locking, audit logging, read-back verification and 32 unit tests.</li>
+              <li><b>Security</b>Fixed 3 credential-exposure vulnerabilities, least-privilege sudoers, one active session per account, idle timeout and CSV formula-injection protection.</li>
+              <li><b>UAT</b>Closed 188 tickets across backend and frontend in Oct–Dec 2026, checking fixes on deployed edge devices.</li>
+            </ul>
+          </div>
       </article>
 
       <article class="piece" id="grocery">
@@ -187,21 +187,21 @@
           <p class="tech">FastAPI, React 19, Claude API, Gemini API, Supabase, Docker, Render</p>
           <a class="out" href="https://grocery-ai-ohlo.onrender.com" target="_blank" rel="noopener">Open the live app</a>
           <p class="tech">It sleeps when idle, so the first load can take up to a minute.</p>
-          <details>
-            <summary>What I built on Grocery AI</summary>
-            <ul>
-              <li>Hybrid pipeline: an LLM with structured output and prompt caching for meaning, RapidFuzz for the exact item.</li>
-              <li>24 REST endpoints and 8 React pages with role-based logins and 80 mm thermal receipt printing.</li>
-              <li>A 4,500-item catalogue synced from MS Access, alongside the shop's legacy VB6 system.</li>
-              <li>An LLM evaluation harness and accuracy dashboard, with fallback across models.</li>
-            </ul>
-          </details>
         </div>
         <div class="stage order">
           <div class="paper-note" id="lines" role="group" aria-label="Handwritten order. Choose a line to see how it is read."></div>
           <div class="read" id="read" aria-live="polite"></div>
           <div class="stage-foot"><span>Pick a line to see how it's read.</span><small>Made-up order</small></div>
         </div>
+        <div class="built">
+          <h4>What I built</h4>
+            <ul>
+              <li><b>Hybrid AI pipeline</b>An LLM with structured output and prompt caching for meaning, RapidFuzz for the exact item.</li>
+              <li><b>The whole app</b>24 REST endpoints and 8 React pages with role-based logins and 80 mm thermal receipt printing.</li>
+              <li><b>Legacy sync</b>A 4,500-item catalogue synced from MS Access, alongside the shop's old VB6 system.</li>
+              <li><b>LLM evaluation</b>A test harness and accuracy dashboard, with fallback across models.</li>
+            </ul>
+          </div>
       </article>
 
       <article class="piece" id="neuro">
@@ -211,19 +211,19 @@
           <p>I built the Flutter app single-handedly, about 10,000 lines of Dart across 12 screens, and a full Go/No-Go task for web and mobile. Try a short one.</p>
           <p class="tech">Flutter, Dart, React, Kotlin, Spring Boot, PostgreSQL, Supabase, Docker, Cloud Run</p>
           <a class="out" href="https://cognitiveaaaa-262194771875.europe-west1.run.app/auth" target="_blank" rel="noopener">Open the live demo</a>
-          <details>
-            <summary>What I built on NeuroFuture</summary>
-            <ul>
-              <li>The Flutter app: sign-in, adaptive assessment, radar-chart results, streaks and insights.</li>
-              <li>A Go/No-Go inhibitory-control task in React and Spring Boot with 5 locales, ported to Flutter with tests.</li>
-              <li>The MindHer AI health-assistant chat UI, and the 460-line API contract shared by web and mobile.</li>
-            </ul>
-          </details>
         </div>
         <div class="stage game">
           <button type="button" class="pad" id="pad"><span class="shape" id="shape" aria-hidden="true"></span><span id="pad-text">Start</span></button>
-          <div class="stage-foot"><span id="game-msg" role="status">Press for the gold circle. Hold back for the blue square.</span><small>12 rounds</small></div>
+          <div class="stage-foot"><span id="game-msg" role="status">Press for the white circle. Hold back for the red square.</span><small>12 rounds</small></div>
         </div>
+        <div class="built">
+          <h4>What I built</h4>
+            <ul>
+              <li><b>The Flutter app</b>Sign-in, adaptive assessment, radar-chart results, streaks and insights.</li>
+              <li><b>Go/No-Go task</b>An inhibitory-control task in React and Spring Boot with 5 locales, ported to Flutter with tests.</li>
+              <li><b>AI health assistant</b>The MindHer chat UI, and the 460-line API contract shared by web and mobile.</li>
+            </ul>
+          </div>
       </article>
 
       <p class="earlier"><b>Earlier:</b> a document Q&amp;A API with RAG over 100+ page files (FastAPI, Pinecone, LLaMA-3 on Groq), a smart classroom system with face-recognition attendance (Flask, React, OpenCV, Azure), and a stock-news SMS alert service (Python, Twilio).</p>
